@@ -5,15 +5,18 @@ const path = require('path');
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 50;
 const RL_WINDOW_SECONDS = 60;
-const RL_MAX_REQUESTS = 30;
+const RL_MAX_REQUESTS = 60;
+const LOCAL_RL_MAX_ENTRIES = 5000;
 const VALID_MODES = new Set(['nama', 'sekolah', 'id']);
 const VALID_STATUSES = new Set(['semua', 'medali', 'gold', 'silver', 'bronze', 'participant']);
+const TIER_RANK = { gold: 4, silver: 3, bronze: 2, participant: 1 };
 
 let cachedData = null;
+let cachedIdIndex = null;
 let redis = null;
 const localRateLimits = new Map();
 
-// Redis is optional locally, but required in production if rate limiting is desired.
+// Redis is optional locally, but recommended in production for global rate limiting.
 try {
   const { Redis } = require('@upstash/redis');
   if (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
@@ -80,25 +83,6 @@ function readJsonFile(filePath) {
   }
 }
 
-function loadPesertaData() {
-  if (cachedData) return cachedData;
-
-  const root = path.join(__dirname, '..');
-  const ikscRecords = [
-    ...readJson('peserta-kelas5.json'),
-    ...readJson('peserta-kelas6.json')
-  ];
-
-  // A legacy KSNR file exists in this repository, but it must never be presented
-  // as IKSC results. It can be enabled explicitly for local migration checks only.
-  cachedData = ikscRecords.length > 0
-    ? ikscRecords
-    : (process.env.ALLOW_LEGACY_DATA === 'true'
-      ? readJsonFile(path.join(root, 'api', 'peserta.json'))
-      : []);
-  return cachedData;
-}
-
 function normalizeText(value) {
   return String(value ?? '')
     .toLocaleLowerCase('id-ID')
@@ -119,23 +103,94 @@ function getTier(status) {
   return 'participant';
 }
 
+function loadPesertaData() {
+  if (cachedData) return { records: cachedData, idIndex: cachedIdIndex };
+
+  const root = path.join(__dirname, '..');
+  const ikscRecords = [
+    ...readJson('peserta-kelas5.json'),
+    ...readJson('peserta-kelas6.json')
+  ];
+
+  // A legacy KSNR file exists in this repository, but it must never be presented
+  // as IKSC results. It can be enabled explicitly for local migration checks only.
+  const rawRecords = ikscRecords.length > 0
+    ? ikscRecords
+    : (process.env.ALLOW_LEGACY_DATA === 'true'
+      ? readJsonFile(path.join(root, 'api', 'peserta.json'))
+      : []);
+
+  // Pre-normalize, pre-sort, and index by ID once per cold start for fast low-CPU searches.
+  const prepared = rawRecords.map((record) => {
+    const tier = getTier(record.status);
+    return {
+      normNama: normalizeText(record.nama),
+      normSekolah: normalizeText(record.sekolah),
+      normId: normalizeText(record.id_peserta),
+      tier,
+      rank: TIER_RANK[tier] || 1,
+      namaSort: String(record.nama || ''),
+      publicData: {
+        no: record.no,
+        nama: record.nama,
+        id_peserta: record.id_peserta,
+        kelas: record.kelas,
+        sekolah: record.sekolah,
+        status: record.status,
+        tier,
+        is_winner: tier !== 'participant'
+      }
+    };
+  }).sort((a, b) => (b.rank - a.rank) || a.namaSort.localeCompare(b.namaSort, 'id-ID'));
+
+  const idIndex = new Map();
+  for (const item of prepared) {
+    if (!item.normId) continue;
+    const bucket = idIndex.get(item.normId);
+    if (bucket) {
+      bucket.push(item);
+    } else {
+      idIndex.set(item.normId, [item]);
+    }
+  }
+
+  cachedData = prepared;
+  cachedIdIndex = idIndex;
+  return { records: cachedData, idIndex: cachedIdIndex };
+}
+
 function getClientIp(req) {
   const forwarded = req.headers['x-forwarded-for'];
   return (Array.isArray(forwarded) ? forwarded[0] : String(forwarded || '').split(',')[0]).trim() || 'unknown';
 }
 
+function checkLocalRateLimit(ip) {
+  const now = Date.now();
+  const windowMs = RL_WINDOW_SECONDS * 1000;
+
+  if (localRateLimits.size >= LOCAL_RL_MAX_ENTRIES) {
+    for (const [key, entry] of localRateLimits.entries()) {
+      if (now - entry.startedAt >= windowMs) {
+        localRateLimits.delete(key);
+      }
+    }
+    if (localRateLimits.size >= LOCAL_RL_MAX_ENTRIES) {
+      localRateLimits.clear();
+    }
+  }
+
+  const state = localRateLimits.get(ip);
+  if (!state || now - state.startedAt >= windowMs) {
+    localRateLimits.set(ip, { startedAt: now, count: 1 });
+    return true;
+  }
+  state.count += 1;
+  return state.count <= RL_MAX_REQUESTS;
+}
+
 async function isWithinRateLimit(ip) {
   if (!redis) {
-    // Local fallback protects development and a warm single instance. Upstash remains
-    // necessary in Vercel because individual serverless instances do not share memory.
-    const now = Date.now();
-    const state = localRateLimits.get(ip);
-    if (!state || now - state.startedAt >= RL_WINDOW_SECONDS * 1000) {
-      localRateLimits.set(ip, { startedAt: now, count: 1 });
-      return true;
-    }
-    state.count += 1;
-    return state.count <= RL_MAX_REQUESTS;
+    return checkLocalRateLimit(ip);
   }
   try {
     const key = `iksc:search:${ip}`;
@@ -143,30 +198,16 @@ async function isWithinRateLimit(ip) {
     if (count === 1) await redis.expire(key, RL_WINDOW_SECONDS);
     return count <= RL_MAX_REQUESTS;
   } catch (error) {
+    // Fail-open to local rate limit if Redis is temporarily unavailable or misconfigured.
     console.error(`[Rate Limit Error] ${error.message}`);
-    return false;
+    return checkLocalRateLimit(ip);
   }
 }
 
-function matchesStatus(record, status) {
-  const tier = getTier(record.status);
+function matchesStatus(item, status) {
   if (status === 'semua') return true;
-  if (status === 'medali') return tier !== 'participant';
-  return tier === status;
-}
-
-function publicRecord(record) {
-  const tier = getTier(record.status);
-  return {
-    no: record.no,
-    nama: record.nama,
-    id_peserta: record.id_peserta,
-    kelas: record.kelas,
-    sekolah: record.sekolah,
-    status: record.status,
-    tier,
-    is_winner: tier !== 'participant'
-  };
+  if (status === 'medali') return item.tier !== 'participant';
+  return item.tier === status;
 }
 
 module.exports = async (req, res) => {
@@ -205,29 +246,32 @@ module.exports = async (req, res) => {
       return res.status(400).json({ success: false, status: 'invalid_query', message: 'Masukkan minimal 3 karakter yang valid.' });
     }
 
-    const records = loadPesertaData();
+    const { records, idIndex } = loadPesertaData();
     if (!records.length) {
       return res.status(503).json({ success: false, status: 'data_unavailable', message: 'Data hasil belum tersedia di server.' });
     }
 
-    const matches = records.filter((record) => {
-      const match = mode === 'id'
-        ? normalizeText(record.id_peserta) === normalizedQuery
-        : normalizeText(record[mode]).includes(normalizedQuery);
-      return match && matchesStatus(record, status);
-    }).sort((a, b) => {
-      const rank = { gold: 4, silver: 3, bronze: 2, participant: 1 };
-      const difference = rank[getTier(b.status)] - rank[getTier(a.status)];
-      return difference || String(a.nama || '').localeCompare(String(b.nama || ''), 'id-ID');
-    });
+    let matches;
+    if (mode === 'id') {
+      const candidates = idIndex.get(normalizedQuery) || [];
+      matches = status === 'semua' ? candidates : candidates.filter((item) => matchesStatus(item, status));
+    } else {
+      const fieldKey = mode === 'sekolah' ? 'normSekolah' : 'normNama';
+      matches = records.filter((item) => item[fieldKey].includes(normalizedQuery) && matchesStatus(item, status));
+    }
 
     const requestedLimit = Number.parseInt(query.limit, 10);
     const limit = Math.min(MAX_LIMIT, Math.max(1, Number.isFinite(requestedLimit) ? requestedLimit : DEFAULT_LIMIT));
+
+    if (active && !testing) {
+      res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+    }
+
     return res.status(200).json({
       success: true,
       mode,
       total_found: matches.length,
-      data: matches.slice(0, limit).map(publicRecord)
+      data: matches.slice(0, limit).map((item) => item.publicData)
     });
   } catch (error) {
     console.error(`[API Error] ${error.message}`);

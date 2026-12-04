@@ -36,11 +36,12 @@ function compact(value) {
 
 function parseRows(text) {
   const HEADER_LINE = /^(no|nama siswa|id peserta|kelas|sekolah|hasil)$/i;
-  const SKIP_HEADER = /^(pengumuman hasil|international kangaroo|iksc\s*20\d{2}|kelas\s+\d+|no\.?\s+nama)/i;
+  const SKIP_HEADER = /^(pengumuman hasil|international kangaroo|iksc\s*20\d{2}|tahun\s*20\d{2}|kelas\s+\d+|level\s+[a-z]+|no\.?\s+nama)/i;
   const PAGE_FOOTER = /^--\s*\d+\s+of\s+\d+\s*--$/i;
-  const PAGE_NUMBER_WITH_STATUS = /^\d+\s+(Gold\s+Medal|Silver\s+Medal|Bronze\s+Medal|Participant)$/i;
+  const STATUS_PATTERN = '(?:Gold\\s+Medallist|Silver\\s+Medallist|Bronze\\s+Medallist|Gold\\s+Medal|Silver\\s+Medal|Bronze\\s+Medal|Merit|Participant)';
+  const PAGE_NUMBER_WITH_STATUS = new RegExp(`^\\d+\\s+(${STATUS_PATTERN})$`, 'i');
   const RECORD_START = /^\d+(\s|$)/;
-  const ROW_REGEX = /^(\d+)\s+(.+?)\s+([A-Z][A-Z0-9]*-[A-Z0-9]{4,})\s+(\d{1,2})\s+(.+?)\s+(Gold\s+Medal|Silver\s+Medal|Bronze\s+Medal|Participant)$/i;
+  const ROW_REGEX = new RegExp(`^(\\d+)\\s+(.+?)\\s+([A-Z][A-Z0-9]*-[A-Z0-9]{4,})\\s+(\\d{1,2})\\s+(.+?)\\s+(${STATUS_PATTERN})$`, 'i');
   const HAS_ID = /[A-Z][A-Z0-9]*-[A-Z0-9]{4,}/i;
 
   const rows = [];
@@ -131,7 +132,12 @@ function parseRows(text) {
 }
 
 function getTier(status) {
-  return String(status).toUpperCase().replace(' MEDAL', '_medal').replace(/\s+/g, '_').toLowerCase();
+  const upper = String(status || '').toUpperCase();
+  if (upper.includes('GOLD')) return 'gold_medal';
+  if (upper.includes('SILVER')) return 'silver_medal';
+  if (upper.includes('BRONZE')) return 'bronze_medal';
+  if (upper.includes('MERIT')) return 'merit';
+  return 'participant';
 }
 
 function analyseSequence(rows) {
@@ -219,8 +225,11 @@ async function main() {
     console.log(`✅ Validasi nomor urut aman (${sequence.minNo} s/d ${sequence.maxNo}, tidak ada gap).`);
   }
 
-  const counts = { gold_medal: 0, silver_medal: 0, bronze_medal: 0, participant: 0 };
-  rows.forEach((row) => { counts[getTier(row.status)] += 1; });
+  const counts = { gold_medal: 0, silver_medal: 0, bronze_medal: 0, merit: 0, participant: 0 };
+  rows.forEach((row) => {
+    const tier = getTier(row.status);
+    counts[tier] = (counts[tier] || 0) + 1;
+  });
   const output = {
     metadata: {
       nama_event: 'International Kangaroo Science Contest (IKSC) 2026',
