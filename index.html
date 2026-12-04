@@ -520,6 +520,26 @@
     padding-top:20px; font-size:12px; color:rgba(226,238,251,.55); flex-wrap:wrap; gap:10px;
   }
 
+  /* ===== Top 10 Sekolah Terbaik ===== */
+  .top-schools-section{max-width:1120px; margin:64px auto 0; padding:0 24px;}
+  .top-schools-card{background:var(--white); border:1px solid var(--blue-100); border-radius:var(--radius-lg); box-shadow:var(--shadow-card); overflow:hidden;}
+  .top-schools-wrap{width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  table.top-schools-table{width:100%; border-collapse:collapse; min-width:620px; text-align:left; font-size:14px;}
+  table.top-schools-table thead th{background:linear-gradient(90deg, var(--blue-900), var(--blue-800)); color:var(--white); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; padding:16px 20px; white-space:nowrap;}
+  table.top-schools-table tbody td{padding:15px 20px; border-bottom:1px solid var(--blue-50); vertical-align:middle; color:var(--ink);}
+  table.top-schools-table tbody tr:last-child td{border-bottom:none;}
+  table.top-schools-table tbody tr:hover{background:#F8FBFF;}
+  table.top-schools-table th.col-rank, table.top-schools-table td.col-rank{width:76px; text-align:center;}
+  .rank-pill{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; font-size:13px; font-weight:800; background:var(--blue-50); color:var(--blue-800);}
+  .rank-pill.rank-1{background:#FEF3C7; color:#B45309;}
+  .rank-pill.rank-2{background:#E2E8F0; color:#475569;}
+  .rank-pill.rank-3{background:#FFEDD5; color:#9A3412;}
+  table.top-schools-table td.col-school{font-weight:700; color:var(--blue-900);}
+  table.top-schools-table td.col-city{color:var(--ink-soft); font-weight:500;}
+  .award-pill{display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:100px; font-size:12.5px; font-weight:700; white-space:nowrap;}
+  .award-pill.trophy{background:#FEF3C7; color:#92400E; border:1px solid #FDE68A;}
+  .award-pill.piagam{background:var(--blue-50); color:var(--blue-800); border:1px solid var(--blue-100);}
+
   @media (max-width:880px){
     nav.top-nav{display:none;}
     .hero-grid{grid-template-columns:1fr;}
@@ -548,6 +568,7 @@
       <nav class="top-nav">
         <a href="#beranda" class="active">Beranda</a>
         <a href="#cek-hasil">Cek Hasil</a>
+        <a href="#top-sekolah">Top Sekolah</a>
         <a href="#info">Informasi</a>
         <a href="#jadwal">Jadwal</a>
         <a href="#kontak">Kontak</a>
@@ -666,6 +687,89 @@
   <div class="result-wrap">
     <div class="result-card-container" id="resultCard"></div>
   </div>
+
+  <section class="top-schools-section" id="top-sekolah">
+    <div class="section-head">
+      <p class="eyebrow">Apresiasi Sekolah</p>
+      <h2>Top 10 Sekolah Terbaik — Jenjang SD</h2>
+    </div>
+    <div class="top-schools-card">
+      <div class="top-schools-wrap">
+        <table class="top-schools-table">
+          <thead>
+            <tr>
+              <th class="col-rank">No</th>
+              <th>Nama Sekolah</th>
+              <th>Kota / Kabupaten</th>
+              <th>Award</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-rank"><span class="rank-pill rank-1">1</span></td>
+              <td class="col-school">MIN 1 KOTA MALANG</td>
+              <td class="col-city">Kota Malang</td>
+              <td><span class="award-pill trophy">🏆 Trophy + Piagam</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank"><span class="rank-pill rank-2">2</span></td>
+              <td class="col-school">SD MUHAMMADIYAH SAPEN YOGYAKARTA</td>
+              <td class="col-city">Yogyakarta</td>
+              <td><span class="award-pill trophy">🏆 Trophy + Piagam</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank"><span class="rank-pill rank-3">3</span></td>
+              <td class="col-school">SD ISLAM AL AZHAR 1 KEBAYORAN BARU</td>
+              <td class="col-city">Jakarta</td>
+              <td><span class="award-pill trophy">🏆 Trophy + Piagam</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank"><span class="rank-pill">4</span></td>
+              <td class="col-school">SD ISLAMI ANUGERAH INSANI</td>
+              <td class="col-city">Bogor</td>
+              <td><span class="award-pill trophy">🏆 Trophy + Piagam</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank"><span class="rank-pill">5</span></td>
+              <td class="col-school">SDIT AL HARAKI</td>
+              <td class="col-city">Depok</td>
+              <td><span class="award-pill trophy">🏆 Trophy + Piagam</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank"><span class="rank-pill">6</span></td>
+              <td class="col-school">SD MUHAMMADIYAH SOKONANDI YOGYAKARTA</td>
+              <td class="col-city">Yogyakarta</td>
+              <td><span class="award-pill piagam">📜 Piagam</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank"><span class="rank-pill">7</span></td>
+              <td class="col-school">SD MUHAMMADIYAH 4 SURABAYA</td>
+              <td class="col-city">Surabaya</td>
+              <td><span class="award-pill piagam">📜 Piagam</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank"><span class="rank-pill">8</span></td>
+              <td class="col-school">SD ISLAM SABILILLAH MALANG 1</td>
+              <td class="col-city">Kota Malang</td>
+              <td><span class="award-pill piagam">📜 Piagam</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank"><span class="rank-pill">9</span></td>
+              <td class="col-school">SD MUHAMMADIYAH 12 PAMULANG</td>
+              <td class="col-city">Tangerang Selatan</td>
+              <td><span class="award-pill piagam">📜 Piagam</span></td>
+            </tr>
+            <tr>
+              <td class="col-rank"><span class="rank-pill">10</span></td>
+              <td class="col-school">SD MUHAMMADIYAH TEMANGGUNG</td>
+              <td class="col-city">Temanggung</td>
+              <td><span class="award-pill piagam">📜 Piagam</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
   <section class="info-section" id="info">
     <div class="section-head">
