@@ -262,6 +262,11 @@ module.exports = async (req, res) => {
 
     const requestedLimit = Number.parseInt(query.limit, 10);
     const limit = Math.min(MAX_LIMIT, Math.max(1, Number.isFinite(requestedLimit) ? requestedLimit : DEFAULT_LIMIT));
+    const totalFound = matches.length;
+    const totalPages = Math.max(1, Math.ceil(totalFound / limit));
+    const requestedPage = Number.parseInt(query.page, 10);
+    const page = Math.min(totalPages, Math.max(1, Number.isFinite(requestedPage) ? requestedPage : 1));
+    const offset = (page - 1) * limit;
 
     if (active && !testing) {
       res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
@@ -270,8 +275,11 @@ module.exports = async (req, res) => {
     return res.status(200).json({
       success: true,
       mode,
-      total_found: matches.length,
-      data: matches.slice(0, limit).map((item) => item.publicData)
+      page,
+      limit,
+      total_pages: totalPages,
+      total_found: totalFound,
+      data: matches.slice(offset, offset + limit).map((item) => item.publicData)
     });
   } catch (error) {
     console.error(`[API Error] ${error.message}`);

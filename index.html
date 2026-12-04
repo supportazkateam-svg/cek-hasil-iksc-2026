@@ -354,6 +354,36 @@
   .btn-share,.btn-search-again{padding:12px 18px; border:0; border-radius:100px; font:700 14px 'Inter',sans-serif; cursor:pointer; text-decoration:none;}
   .btn-share{background:#25D366; color:#fff;}
   .btn-search-again{background:rgba(255,255,255,.9); color:#0F172A;}
+
+  /* ===== School Table & Pagination ===== */
+  .school-table-card{background:var(--white); border-radius:var(--radius-lg); border:1px solid var(--blue-100); box-shadow:var(--shadow-card); overflow:hidden; margin-bottom:24px;}
+  .school-table-head{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:22px 26px 18px; border-bottom:1px solid var(--blue-100);}
+  .school-table-head h3{margin:0; font-size:17px; font-weight:800; color:var(--blue-950);}
+  .school-table-head .sub{margin:0; font-size:13px; color:var(--ink-soft); font-weight:500;}
+  .school-table-wrap{width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  table.school-table{width:100%; border-collapse:collapse; min-width:660px; text-align:left; font-size:13.5px;}
+  table.school-table thead th{background:var(--blue-50); color:var(--blue-900); font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; padding:13px 16px; border-bottom:1px solid var(--blue-100); white-space:nowrap;}
+  table.school-table tbody td{padding:14px 16px; border-bottom:1px solid var(--blue-50); color:var(--ink); vertical-align:middle;}
+  table.school-table tbody tr:last-child td{border-bottom:none;}
+  table.school-table tbody tr:hover{background:#F8FBFF;}
+  table.school-table td.col-no{color:var(--ink-soft); font-weight:600; width:56px;}
+  table.school-table td.col-nama{font-weight:700; color:var(--blue-950);}
+  table.school-table td.col-id{font-family:monospace; font-size:12.5px; color:var(--ink-soft); white-space:nowrap;}
+  table.school-table td.col-kelas{white-space:nowrap; text-align:center; font-weight:600;}
+  table.school-table th.col-kelas{text-align:center;}
+  .tier-badge{display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:100px; font-size:12px; font-weight:700; white-space:nowrap;}
+  .tier-badge.gold{background:#FEF3C7; color:#B45309;}
+  .tier-badge.silver{background:#F1F5F9; color:#475569;}
+  .tier-badge.bronze{background:#FFEDD5; color:#9A3412;}
+  .tier-badge.participant{background:var(--blue-50); color:var(--ink-soft);}
+
+  .pagination-bar{display:flex; align-items:center; justify-content:center; gap:6px; padding:18px 20px; border-top:1px solid var(--blue-100); background:var(--white); flex-wrap:wrap;}
+  .page-btn{min-width:38px; height:38px; padding:0 8px; border:none; border-radius:50%; background:transparent; color:var(--ink); font-size:14.5px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; transition:background .15s ease, color .15s ease;}
+  .page-btn:hover:not(:disabled):not(.is-active){background:var(--blue-50); color:var(--blue-800);}
+  .page-btn.is-active{background:var(--blue-700); color:var(--white); font-weight:700; box-shadow:0 6px 14px -6px rgba(15,95,187,.55);}
+  .page-btn.is-arrow{color:var(--blue-700); font-size:18px;}
+  .page-btn.is-arrow:disabled{color:var(--blue-200); cursor:not-allowed;}
+  .page-ellipsis{color:var(--ink-faint); font-size:14px; padding:0 4px; user-select:none;}
   
   .result-top{
     background:var(--blue-950); background-image:radial-gradient(circle at 85% -20%, rgba(59,138,224,.35), transparent 55%);
@@ -934,31 +964,106 @@
     searchInput.focus();
   }
 
-  // ===== PENCARIAN VIA API =====
-  form.addEventListener('submit', async function(e){
-    e.preventDefault();
-    const query = searchInput.value.trim();
-    
-    // Keep this in sync with the API to avoid sending unusably broad searches.
-    const cleanCheck = query.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()'"\u200B-\u200D\uFEFF\u2060]/g, '').trim();
-    if(cleanCheck.length < 3) {
-      resultCard.className = 'result-card-container show';
-      resultCard.innerHTML = renderNotFound('Pencarian Terlalu Pendek', 'Silakan masukkan minimal 3 huruf atau angka yang valid untuk mencari hasil.');
-      resultCard.scrollIntoView({behavior:'smooth', block:'start'});
-      searchInput.focus();
-      return;
-    }
+  // ===== TABEL & PAGINATION MODE SEKOLAH =====
+  const TIER_BADGE = {
+    gold: { icon: '🥇', label: 'Gold Medallist' },
+    silver: { icon: '🥈', label: 'Silver Medallist' },
+    bronze: { icon: '🥉', label: 'Bronze Medallist' },
+    participant: { icon: '🎗️', label: 'Participant' }
+  };
 
-    submitBtn.disabled = true; 
+  let activeQuery = '';
+  let activeStatus = 'semua';
+  const SCHOOL_PAGE_SIZE = 20;
+
+  function getPaginationItems(page, totalPages) {
+    if (totalPages <= 5) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+    const items = [1];
+    const start = Math.max(2, page - 1);
+    const end = Math.min(totalPages - 1, page + 1);
+    if (start > 2) items.push('...');
+    for (let p = start; p <= end; p += 1) items.push(p);
+    if (end < totalPages - 1) items.push('...');
+    items.push(totalPages);
+    return items;
+  }
+
+  function renderPagination(page, totalPages) {
+    if (totalPages <= 1) return '';
+    const items = getPaginationItems(page, totalPages);
+    const prevBtn = `<button type="button" class="page-btn is-arrow" aria-label="Halaman sebelumnya" ${page <= 1 ? 'disabled' : `onclick="goToSchoolPage(${page - 1})"`}>&lsaquo;</button>`;
+    const nextBtn = `<button type="button" class="page-btn is-arrow" aria-label="Halaman berikutnya" ${page >= totalPages ? 'disabled' : `onclick="goToSchoolPage(${page + 1})"`}>&rsaquo;</button>`;
+    const pageBtns = items.map((item) => {
+      if (item === '...') return `<span class="page-ellipsis">…</span>`;
+      const activeClass = item === page ? 'is-active' : '';
+      return `<button type="button" class="page-btn ${activeClass}" ${item === page ? 'aria-current="page"' : `onclick="goToSchoolPage(${item})"`}>${item}</button>`;
+    }).join('');
+    return `<nav class="pagination-bar" aria-label="Navigasi halaman hasil sekolah">${prevBtn}${pageBtns}${nextBtn}</nav>`;
+  }
+
+  function renderSchoolTable(data, query) {
+    const rows = data.data || [];
+    const page = data.page || 1;
+    const limit = data.limit || SCHOOL_PAGE_SIZE;
+    const totalFound = data.total_found || rows.length;
+    const totalPages = data.total_pages || 1;
+    const startNum = (page - 1) * limit + 1;
+    const endNum = startNum + rows.length - 1;
+
+    const bodyRows = rows.map((row, idx) => {
+      const tier = row.tier || 'participant';
+      const badge = TIER_BADGE[tier] || TIER_BADGE.participant;
+      const statusLabel = row.status ? escapeHtml(row.status) : badge.label;
+      return `<tr>
+        <td class="col-no">${startNum + idx}</td>
+        <td class="col-nama">${escapeHtml(row.nama)}</td>
+        <td class="col-id">${escapeHtml(row.id_peserta || '-')}</td>
+        <td class="col-kelas">${escapeHtml(row.kelas || '-')}</td>
+        <td>${escapeHtml(row.sekolah || '-')}</td>
+        <td><span class="tier-badge ${escapeHtml(tier)}">${badge.icon} ${statusLabel}</span></td>
+      </tr>`;
+    }).join('');
+
+    return `<div class="school-table-card">
+      <div class="school-table-head">
+        <h3>Hasil Sekolah: "${escapeHtml(query)}"</h3>
+        <p class="sub">Menampilkan ${startNum}–${endNum} dari ${totalFound} peserta · Halaman ${page} dari ${totalPages}</p>
+      </div>
+      <div class="school-table-wrap">
+        <table class="school-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Peserta</th>
+              <th>ID Peserta</th>
+              <th class="col-kelas">Kelas</th>
+              <th>Sekolah</th>
+              <th>Hasil</th>
+            </tr>
+          </thead>
+          <tbody>${bodyRows}</tbody>
+        </table>
+      </div>
+      ${renderPagination(page, totalPages)}
+    </div>`;
+  }
+
+  function goToSchoolPage(page) {
+    executeSearch(activeQuery, activeStatus, page);
+  }
+
+  // ===== PENCARIAN VIA API =====
+  async function executeSearch(query, statusVal, page = 1) {
+    submitBtn.disabled = true;
     submitBtn.textContent = 'Mencari...';
 
     try {
       const activeTestKey = getActiveTestKey();
-      
-      // Susun URL API dengan menambahkan parameter filter
       let url = `${API_URL}?mode=${encodeURIComponent(currentMode)}&q=${encodeURIComponent(query)}`;
       if (currentMode === 'sekolah') {
-        url += `&status=${encodeURIComponent(statusFilter.value)}`;
+        url += `&status=${encodeURIComponent(statusVal)}&page=${page}&limit=${SCHOOL_PAGE_SIZE}`;
       }
       const headers = activeTestKey ? { 'X-Test-Key': activeTestKey } : {};
       const res = await fetch(url, { headers });
@@ -975,32 +1080,41 @@
         resultCard.innerHTML = renderNotFound('Terjadi Kendala', data.message || 'Pencarian tidak dapat diproses.');
       } else {
         const displayData = data.data || [];
-
         if (displayData.length === 0) {
           resultCard.innerHTML = renderNotFound('Data Tidak Ditemukan', 'Tidak ada data peserta yang cocok atau periksa kembali ejaan pencarian Anda.');
+        } else if (currentMode === 'sekolah') {
+          resultCard.innerHTML = renderSchoolTable(data, query);
         } else {
-          if (currentMode === 'sekolah') {
-            const totalFound = data.total_found || displayData.length;
-            let countSummary = `${displayData.length} peserta`;
-            if (totalFound > displayData.length) {
-              countSummary = `Menampilkan ${displayData.length} dari ${totalFound} peserta`;
-            }
-
-            const header = `<div style="padding:18px 0 6px;"><h3 style="margin:0; font-size:17px; color:var(--blue-950);">${countSummary} dari "${escapeHtml(query)}"</h3></div>`;
-            resultCard.innerHTML = header + `<div style="padding:10px 0;">${displayData.map(renderResultCard).join('')}</div>`;
-          } else {
-            resultCard.innerHTML = displayData.map(renderResultCard).join('');
-          }
+          resultCard.innerHTML = displayData.map(renderResultCard).join('');
         }
       }
     } catch(err) {
       resultCard.className = 'result-card-container show';
       resultCard.innerHTML = renderNotFound('Koneksi Gagal', 'Gagal menghubungi server pencarian. Pastikan koneksi internet stabil.');
     } finally {
-      submitBtn.disabled = false; 
+      submitBtn.disabled = false;
       submitBtn.innerHTML = `Cari Hasil Sekarang <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="margin-left:6px;"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
       resultCard.scrollIntoView({behavior:'smooth', block:'start'});
     }
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const query = searchInput.value.trim();
+
+    // Keep this in sync with the API to avoid sending unusably broad searches.
+    const cleanCheck = query.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()'"\u200B-\u200D\uFEFF\u2060]/g, '').trim();
+    if(cleanCheck.length < 3) {
+      resultCard.className = 'result-card-container show';
+      resultCard.innerHTML = renderNotFound('Pencarian Terlalu Pendek', 'Silakan masukkan minimal 3 huruf atau angka yang valid untuk mencari hasil.');
+      resultCard.scrollIntoView({behavior:'smooth', block:'start'});
+      searchInput.focus();
+      return;
+    }
+
+    activeQuery = query;
+    activeStatus = statusFilter.value;
+    executeSearch(activeQuery, activeStatus, 1);
   });
 
   // ===== EFEK HEADER MELAYANG =====
