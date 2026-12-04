@@ -540,6 +540,64 @@
   .award-pill.trophy{background:#FEF3C7; color:#92400E; border:1px solid #FDE68A;}
   .award-pill.piagam{background:var(--blue-50); color:var(--blue-800); border:1px solid var(--blue-100);}
 
+  @media (max-width:720px){
+    .lookup-wrap, .result-wrap, .top-schools-section, .info-section, .timeline-section{padding:0 16px;}
+    .top-schools-section{margin-top:46px;}
+    .section-head h2{font-size:20px;}
+    .lookup-card{padding:24px 18px 22px; border-radius:20px;}
+    .school-table-card, .top-schools-card{border-radius:20px;}
+    .school-table-head{padding:18px 16px 14px;}
+    .school-table-head h3{font-size:15.5px;}
+
+    /* Mobile card-row layout untuk Top 10 Sekolah (tanpa scroll horizontal) */
+    table.top-schools-table{min-width:0;}
+    table.top-schools-table thead{display:none;}
+    table.top-schools-table tbody{display:block;}
+    table.top-schools-table tbody tr{
+      display:grid;
+      grid-template-columns:34px 1fr;
+      grid-template-areas:"rank school" "rank city" "rank award";
+      gap:4px 12px;
+      padding:14px 16px;
+      border-bottom:1px solid var(--blue-100);
+      align-items:start;
+    }
+    table.top-schools-table tbody tr:last-child{border-bottom:none;}
+    table.top-schools-table tbody td{padding:0; border:none; display:block;}
+    table.top-schools-table td.col-rank{grid-area:rank; width:34px; text-align:center; padding-top:1px;}
+    table.top-schools-table td.col-school{grid-area:school; font-size:14px; line-height:1.35;}
+    table.top-schools-table td.col-city{grid-area:city; font-size:12.5px;}
+    table.top-schools-table td:last-child{grid-area:award; margin-top:6px;}
+    .award-pill{font-size:11.5px; padding:5px 10px;}
+
+    /* Mobile card-row layout untuk Hasil Pencarian Sekolah (tanpa scroll horizontal) */
+    table.school-table{min-width:0;}
+    table.school-table thead{display:none;}
+    table.school-table tbody{display:block;}
+    table.school-table tbody tr{
+      display:grid;
+      grid-template-columns:auto 1fr;
+      grid-template-areas:"no nama" "meta meta" "sekolah sekolah" "hasil hasil";
+      gap:5px 8px;
+      padding:15px 16px;
+      border-bottom:1px solid var(--blue-100);
+      align-items:center;
+    }
+    table.school-table tbody tr:last-child{border-bottom:none;}
+    table.school-table tbody td{padding:0; border:none; display:block;}
+    table.school-table td.col-no{grid-area:no; width:auto; font-size:12px; background:var(--blue-50); color:var(--blue-800); padding:2px 8px; border-radius:999px;}
+    table.school-table td.col-nama{grid-area:nama; font-size:14.5px; line-height:1.3;}
+    table.school-table td.col-id{grid-area:meta; font-size:12px; color:var(--ink-soft);}
+    table.school-table td.col-kelas{grid-area:meta; justify-self:end; font-size:12px; color:var(--ink-soft); text-align:right;}
+    table.school-table td.col-kelas::before{content:"Kelas "; font-weight:500;}
+    table.school-table td.col-sekolah{grid-area:sekolah; font-size:12.5px; color:var(--ink-soft); line-height:1.4;}
+    table.school-table td.col-hasil{grid-area:hasil; margin-top:4px;}
+    .tier-badge{font-size:11.5px; padding:4px 10px;}
+
+    .pagination-bar{padding:14px 12px; gap:4px;}
+    .page-btn{min-width:34px; height:34px; font-size:13.5px; padding:0 6px;}
+  }
+
   @media (max-width:880px){
     nav.top-nav{display:none;}
     .hero-grid{grid-template-columns:1fr;}
@@ -1125,8 +1183,8 @@
         <td class="col-nama">${escapeHtml(row.nama)}</td>
         <td class="col-id">${escapeHtml(row.id_peserta || '-')}</td>
         <td class="col-kelas">${escapeHtml(row.kelas || '-')}</td>
-        <td>${escapeHtml(row.sekolah || '-')}</td>
-        <td><span class="tier-badge ${escapeHtml(tier)}">${badge.icon} ${statusLabel}</span></td>
+        <td class="col-sekolah">${escapeHtml(row.sekolah || '-')}</td>
+        <td class="col-hasil"><span class="tier-badge ${escapeHtml(tier)}">${badge.icon} ${statusLabel}</span></td>
       </tr>`;
     }).join('');
 
