@@ -269,6 +269,8 @@
   .locked-banner .icon-box{background:var(--white); border:1px solid var(--blue-100);}
   .locked-banner .locked-title{margin:0 0 3px; font-size:14px; font-weight:700; color:var(--blue-950);}
   .locked-banner .locked-desc{margin:0; font-size:13px; line-height:1.55; color:var(--ink-soft);}
+  .level-notice{display:flex; align-items:center; gap:12px; background:var(--blue-50); border:1px solid var(--blue-200); border-radius:var(--radius-sm); padding:12px 15px; margin-bottom:20px; font-size:13.5px; line-height:1.5; color:var(--blue-950);}
+  .level-notice svg{flex-shrink:0; color:var(--blue-700);}
 
   /* ===== Segmented control ===== */
   .mode-switch{
@@ -544,6 +546,12 @@
             </div>
             <span>Data terverifikasi sistem KPM</span>
           </div>
+          <div class="item">
+            <div class="icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#0B4F9C" stroke-width="1.8"/><path d="M12 11v5M12 8v.01" stroke="#0B4F9C" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <span>Hanya untuk Level Benjamin</span>
+          </div>
         </div>
       </div>
       <div class="hero-art">
@@ -567,6 +575,11 @@
           <h2>Cari Hasil Peserta <span class="locked-tag" id="statusTag">Memeriksa Server...</span></h2>
           <p>Cari berdasarkan nama, sekolah, atau ID peserta. Filter medali tersedia saat mencari sekolah.</p>
         </div>
+      </div>
+
+      <div class="level-notice" role="note">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5M12 8v.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span><strong>Catatan:</strong> Data hasil yang akan ditampilkan pada laman ini hanya untuk peserta <strong>Level Benjamin</strong>.</span>
       </div>
 
       <div class="locked-banner" id="lockedBanner">
