@@ -527,6 +527,24 @@
     padding-top:20px; font-size:12px; color:rgba(226,238,251,.55); flex-wrap:wrap; gap:10px;
   }
 
+  /* ===== Unduh SK Pengumuman ===== */
+  .sk-section{max-width:1120px; margin:64px auto 0; padding:0 24px;}
+  .sk-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:18px;}
+  .sk-card{background:var(--white); border:1px solid var(--blue-100); border-radius:var(--radius-lg); padding:24px; box-shadow:var(--shadow-soft); display:flex; flex-direction:column; justify-content:space-between; gap:18px; transition:transform .18s ease, box-shadow .18s ease;}
+  .sk-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-card);}
+  .sk-card-top{display:flex; align-items:flex-start; gap:14px;}
+  .sk-pdf-badge{width:46px; height:46px; border-radius:13px; flex-shrink:0; background:#FEE2E2; color:#B91C1C; border:1px solid #FECACA; display:flex; align-items:center; justify-content:center; font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:12px; letter-spacing:.04em;}
+  .sk-meta-pill{display:inline-flex; align-items:center; background:var(--blue-50); color:var(--blue-800); border:1px solid var(--blue-100); font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:100px; margin-bottom:8px;}
+  .sk-card h3{margin:0 0 6px; font-size:16.5px; font-weight:800; color:var(--blue-950); line-height:1.35;}
+  .sk-card p{margin:0; font-size:13.5px; color:var(--ink-soft); line-height:1.55;}
+  .sk-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .sk-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 18px; min-height:44px; border-radius:100px; font-size:13.5px; font-weight:700; text-decoration:none; transition:background .15s ease, transform .1s ease;}
+  .sk-btn:active{transform:scale(.98);}
+  .sk-btn.primary{background:var(--blue-800); color:var(--white); box-shadow:0 8px 20px -10px rgba(11,79,156,.55); flex:1;}
+  .sk-btn.primary:hover{background:var(--blue-700);}
+  .sk-btn.secondary{background:var(--blue-50); color:var(--blue-800); border:1px solid var(--blue-200);}
+  .sk-btn.secondary:hover{background:var(--blue-100);}
+
   /* ===== Top 10 Sekolah Terbaik ===== */
   .top-schools-section{max-width:1120px; margin:64px auto 0; padding:0 24px;}
   .top-schools-card{background:var(--white); border:1px solid var(--blue-100); border-radius:var(--radius-lg); box-shadow:var(--shadow-card); overflow:hidden;}
@@ -548,8 +566,12 @@
   .award-pill.piagam{background:var(--blue-50); color:var(--blue-800); border:1px solid var(--blue-100);}
 
   @media (max-width:720px){
-    .lookup-wrap, .result-wrap, .top-schools-section, .info-section, .timeline-section{padding:0 16px;}
-    .top-schools-section{margin-top:46px;}
+    .lookup-wrap, .result-wrap, .sk-section, .top-schools-section, .info-section, .timeline-section{padding:0 16px;}
+    .sk-section, .top-schools-section{margin-top:46px;}
+    .sk-grid{grid-template-columns:1fr; gap:14px;}
+    .sk-card{padding:20px 18px; border-radius:20px;}
+    .sk-actions{width:100%;}
+    .sk-btn.secondary{padding:11px 16px;}
     .section-head h2{font-size:20px;}
     .lookup-card{padding:24px 18px 22px; border-radius:20px;}
     .school-table-card, .top-schools-card{border-radius:20px;}
@@ -633,6 +655,7 @@
       <nav class="top-nav">
         <a href="#beranda" class="active">Beranda</a>
         <a href="#cek-hasil">Cek Hasil</a>
+        <a href="#unduh-sk">Unduh SK</a>
         <a href="#top-sekolah">Top Sekolah</a>
         <a href="#info">Informasi</a>
         <a href="#jadwal">Jadwal</a>
@@ -757,6 +780,49 @@
   <div class="result-wrap">
     <div class="result-card-container" id="resultCard"></div>
   </div>
+
+  <section class="sk-section" id="unduh-sk">
+    <div class="section-head">
+      <p class="eyebrow">Dokumen Resmi</p>
+      <h2>Unduh SK Pengumuman Hasil IKSC 2026 Benjamin Level</h2>
+    </div>
+    <div class="sk-grid">
+      <article class="sk-card">
+        <div class="sk-card-top">
+          <div class="sk-pdf-badge" aria-hidden="true">PDF</div>
+          <div>
+            <span class="sk-meta-pill">Kelas 5 · Level Benjamin</span>
+            <h3>SK Pengumuman Hasil IKSC 2026 — Kelas 5</h3>
+            <p>Dokumen SK resmi daftar hasil seluruh peserta Kelas 5 (PDF · 7,1 MB).</p>
+          </div>
+        </div>
+        <div class="sk-actions">
+          <a href="IKSC2026_5.pdf" download="SK_Pengumuman_Hasil_IKSC_2026_Kelas_5_Benjamin.pdf" class="sk-btn primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Unduh PDF Kelas 5
+          </a>
+          <a href="IKSC2026_5.pdf" target="_blank" rel="noopener noreferrer" class="sk-btn secondary">Lihat</a>
+        </div>
+      </article>
+      <article class="sk-card">
+        <div class="sk-card-top">
+          <div class="sk-pdf-badge" aria-hidden="true">PDF</div>
+          <div>
+            <span class="sk-meta-pill">Kelas 6 · Level Benjamin</span>
+            <h3>SK Pengumuman Hasil IKSC 2026 — Kelas 6</h3>
+            <p>Dokumen SK resmi daftar hasil seluruh peserta Kelas 6 (PDF · 6,3 MB).</p>
+          </div>
+        </div>
+        <div class="sk-actions">
+          <a href="IKSC2026_6.pdf" download="SK_Pengumuman_Hasil_IKSC_2026_Kelas_6_Benjamin.pdf" class="sk-btn primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Unduh PDF Kelas 6
+          </a>
+          <a href="IKSC2026_6.pdf" target="_blank" rel="noopener noreferrer" class="sk-btn secondary">Lihat</a>
+        </div>
+      </article>
+    </div>
+  </section>
 
   <section class="top-schools-section" id="top-sekolah">
     <div class="section-head">
