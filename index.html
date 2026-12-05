@@ -271,9 +271,10 @@
   .locked-banner .locked-desc{margin:0; font-size:13px; line-height:1.55; color:var(--ink-soft);}
   .level-notice{display:flex; align-items:center; gap:12px; background:var(--blue-50); border:1px solid var(--blue-200); border-radius:var(--radius-sm); padding:12px 15px; margin-bottom:12px; font-size:13.5px; line-height:1.5; color:var(--blue-950);}
   .level-notice svg{flex-shrink:0; color:var(--blue-700);}
-  .cert-notice{display:flex; align-items:center; gap:12px; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:var(--radius-sm); padding:12px 15px; margin-bottom:12px; font-size:13.5px; line-height:1.5; color:#065F46;}
+  .cert-notice{display:flex; align-items:center; gap:12px; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:var(--radius-sm); padding:12px 15px; margin-bottom:20px; font-size:13.5px; line-height:1.5; color:#065F46;}
   .cert-notice svg{flex-shrink:0; color:#059669;}
-  .disclaimer-notice{display:flex; align-items:flex-start; gap:12px; background:#FFFBEB; border:1px solid #FDE68A; border-radius:var(--radius-sm); padding:12px 15px; margin-bottom:20px; font-size:13px; line-height:1.55; color:#78350F;}
+  .disclaimer-wrap{max-width:1120px; margin:28px auto 0; padding:0 24px;}
+  .disclaimer-notice{display:flex; align-items:flex-start; gap:12px; background:#FFFBEB; border:1px solid #FDE68A; border-radius:var(--radius-md); padding:16px 20px; font-size:13.5px; line-height:1.6; color:#78350F; box-shadow:var(--shadow-soft);}
   .disclaimer-notice svg{flex-shrink:0; color:#D97706; margin-top:2px;}
 
   /* ===== Segmented control ===== */
@@ -569,7 +570,7 @@
   .award-pill.piagam{background:var(--blue-50); color:var(--blue-800); border:1px solid var(--blue-100);}
 
   @media (max-width:720px){
-    .lookup-wrap, .result-wrap, .sk-section, .top-schools-section, .info-section, .timeline-section{padding:0 16px;}
+    .lookup-wrap, .result-wrap, .sk-section, .top-schools-section, .info-section, .timeline-section, .disclaimer-wrap{padding:0 16px;}
     .sk-section, .top-schools-section{margin-top:46px;}
     .sk-grid{grid-template-columns:1fr; gap:14px;}
     .sk-card{padding:20px 18px; border-radius:20px;}
@@ -730,10 +731,6 @@
         <span><strong>Unduh E-Sertifikat:</strong> E-Sertifikat peserta IKSC 2026 dapat diunduh mulai hari <strong>Selasa, 8 Desember 2026</strong>.</span>
       </div>
 
-      <div class="disclaimer-notice" role="note">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span><strong>Disclaimer:</strong> Laman ini <strong>bukan situs resmi</strong> panitia pusat, melainkan hanya website alat bantu pencarian. Namun, seluruh data hasil yang ditampilkan adalah <strong>asli dan resmi sesuai SK Pengumuman Hasil</strong> yang dikeluarkan oleh pusat.</span>
-      </div>
 
       <div class="locked-banner" id="lockedBanner">
         <div class="icon-box">
@@ -979,6 +976,13 @@
       </div>
     </div>
   </section>
+
+  <div class="disclaimer-wrap">
+    <div class="disclaimer-notice" role="note">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><strong>Disclaimer:</strong> Laman ini <strong>bukan situs resmi</strong> panitia pusat, melainkan hanya website alat bantu pencarian. Namun, seluruh data hasil yang ditampilkan adalah <strong>asli dan resmi sesuai SK Pengumuman Hasil</strong> yang dikeluarkan oleh pusat.</span>
+    </div>
+  </div>
 
   <footer id="kontak">
     <div class="footer-inner">
