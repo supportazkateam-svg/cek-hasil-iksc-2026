@@ -192,15 +192,24 @@ async function isWithinRateLimit(ip) {
   if (!redis) {
     return checkLocalRateLimit(ip);
   }
+  let timeoutId;
   try {
     const key = `iksc:search:${ip}`;
-    const count = await redis.incr(key);
-    if (count === 1) await redis.expire(key, RL_WINDOW_SECONDS);
-    return count <= RL_MAX_REQUESTS;
+    const redisCheck = (async () => {
+      const count = await redis.incr(key);
+      if (count === 1) await redis.expire(key, RL_WINDOW_SECONDS);
+      return count <= RL_MAX_REQUESTS;
+    })();
+    const timeout = new Promise((_, reject) => {
+      timeoutId = setTimeout(() => reject(new Error('Redis timeout')), 1200);
+    });
+    return await Promise.race([redisCheck, timeout]);
   } catch (error) {
-    // Fail-open to local rate limit if Redis is temporarily unavailable or misconfigured.
+    // Fail-open to local rate limit if Redis is slow, unavailable, or misconfigured.
     console.error(`[Rate Limit Error] ${error.message}`);
     return checkLocalRateLimit(ip);
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 
@@ -228,6 +237,9 @@ module.exports = async (req, res) => {
     const active = getSwitchStatus();
 
     if (query.check_status === 'true') {
+      if (active || testing) {
+        loadPesertaData();
+      }
       return res.status(200).json({ success: true, is_active: active, is_test_mode: testing });
     }
     if (!active && !testing) {

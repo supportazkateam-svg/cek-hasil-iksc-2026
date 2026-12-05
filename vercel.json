@@ -2,6 +2,7 @@
   "version": 2,
   "cleanUrls": true,
   "trailingSlash": false,
+  "regions": ["sin1"],
   "functions": {
     "api/cari.js": {
       "maxDuration": 10
