@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kebijakan Privasi & Tata Kelola Data – Cek Hasil IKSC 2026</title>
+<meta name="description" content="Kebijakan privasi, tata cara pengelolaan data, dan penjelasan fitur canggih pada laman Alat Pencarian Hasil IKSC 2026 Level Benjamin.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#083161">
+<link rel="icon" type="image/png" href="logo-iksc.png">
+<style>
+  :root{
+    --blue-950:#052240; --blue-900:#083161; --blue-800:#0B4F9C; --blue-700:#0F5FBB;
+    --blue-600:#1976D2; --blue-500:#3B8AE0; --blue-200:#BBDAF7; --blue-100:#E1EFFC; --blue-50:#F3F8FE;
+    --white:#FFFFFF; --ink:#0E2540; --ink-soft:#4C6584; --ink-faint:#8AA1BC;
+    --radius-lg:26px; --radius-md:16px; --radius-sm:10px;
+    --shadow-card:0 18px 40px -18px rgba(5,34,64,0.28);
+    --shadow-soft:0 8px 22px -12px rgba(5,34,64,0.18);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; overflow-x:hidden;}
+  body{margin:0; padding-top:78px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; color:var(--ink); background:var(--blue-50); -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+  h1,h2,h3{letter-spacing:-0.01em;}
+  a{color:inherit;}
+  header{position:fixed; top:0; left:0; right:0; z-index:999; background:var(--white); border-bottom:1px solid var(--blue-100); transition:all 0.4s cubic-bezier(0.16, 1, 0.3, 1);}
+  .header-inner{max-width:1120px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:12px 24px; border:1px solid transparent; transition:all 0.4s cubic-bezier(0.16, 1, 0.3, 1);}
+  .brand{display:flex; align-items:center; gap:16px; text-decoration:none;}
+  .brand-logo{height:54px; width:auto; display:block; flex-shrink:0; transition:height 0.4s cubic-bezier(0.16, 1, 0.3, 1);}
+  .brand-text{display:flex; flex-direction:column; justify-content:center;}
+  .brand-text .eyebrow{font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--blue-600); margin:0 0 4px;}
+  .brand-text .name{font-weight:800; font-size:16.5px; color:var(--blue-950); line-height:1.15; margin:0;}
+  nav.top-nav{display:flex; gap:6px;}
+  nav.top-nav a{white-space:nowrap; font-size:14.5px; font-weight:600; color:var(--ink-soft); text-decoration:none; padding:9px 14px; border-radius:100px; transition:background .15s ease, color .15s ease;}
+  nav.top-nav a:hover{background:var(--blue-50); color:var(--blue-800);}
+  nav.top-nav a.active{background:var(--blue-800); color:var(--white);}
+  header.is-scrolled{background:transparent; border-bottom-color:transparent; padding-top:16px; padding-left:16px; padding-right:16px; pointer-events:none;}
+  header.is-scrolled .header-inner{pointer-events:auto; background:rgba(255,255,255,0.78); backdrop-filter:blur(16px) saturate(180%); -webkit-backdrop-filter:blur(16px) saturate(180%); border:1px solid rgba(255,255,255,0.85); box-shadow:0 12px 34px -12px rgba(5,34,64,0.18); border-radius:100px; padding:8px 24px; max-width:1040px;}
+  header.is-scrolled .brand-logo{height:42px;}
+  .page-hero{max-width:1120px; margin:0 auto; padding:52px 24px 32px;}
+  .status-pill{display:inline-flex; align-items:center; gap:8px; background:var(--blue-100); color:var(--blue-800); font-size:12.5px; font-weight:700; padding:7px 14px 7px 10px; border-radius:100px; margin-bottom:18px;}
+  .status-pill .dot{width:7px; height:7px; border-radius:50%; background:var(--blue-600);}
+  .page-hero h1{font-size:clamp(28px,4vw,40px); font-weight:800; line-height:1.2; color:var(--blue-950); margin:0 0 14px; max-width:680px;}
+  .page-hero p.lead{font-size:16px; line-height:1.7; color:var(--ink-soft); max-width:740px; margin:0 0 22px;}
+  .back-link{display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:100px; background:var(--white); border:1px solid var(--blue-200); color:var(--blue-800); font-size:13.5px; font-weight:700; text-decoration:none; box-shadow:var(--shadow-soft); transition:background .15s ease;}
+  .back-link:hover{background:var(--blue-100);}
+  .content-wrap{max-width:1120px; margin:16px auto 0; padding:0 24px; display:flex; flex-direction:column; gap:26px;}
+  .section-card{background:var(--white); border:1px solid var(--blue-100); border-radius:var(--radius-lg); padding:34px 36px; box-shadow:var(--shadow-card);}
+  .section-eyebrow{font-size:12px; font-weight:700; color:var(--blue-600); text-transform:uppercase; letter-spacing:.1em; margin:0 0 6px;}
+  .section-card h2{font-size:22px; font-weight:800; color:var(--blue-950); margin:0 0 10px;}
+  .section-intro{font-size:14.5px; line-height:1.65; color:var(--ink-soft); margin:0 0 24px;}
+  .feature-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:16px;}
+  .feature-item{background:var(--blue-50); border:1px solid var(--blue-100); border-radius:var(--radius-md); padding:20px 22px;}
+  .feature-item h3{margin:0 0 8px; font-size:15.5px; font-weight:800; color:var(--blue-950); display:flex; align-items:center; gap:9px;}
+  .feature-badge{display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:9px; background:var(--blue-800); color:var(--white); font-size:13px; flex-shrink:0;}
+  .feature-item p{margin:0; font-size:13.5px; line-height:1.65; color:var(--ink-soft);}
+  .policy-list{display:flex; flex-direction:column; gap:18px;}
+  .policy-block{padding-bottom:18px; border-bottom:1px solid var(--blue-100);}
+  .policy-block:last-child{padding-bottom:0; border-bottom:none;}
+  .policy-block h3{margin:0 0 6px; font-size:16px; font-weight:800; color:var(--blue-900);}
+  .policy-block p{margin:0; font-size:14px; line-height:1.7; color:var(--ink-soft);}
+  .disclaimer-box{display:flex; align-items:flex-start; gap:12px; background:#FFFBEB; border:1px solid #FDE68A; border-radius:var(--radius-md); padding:16px 20px; font-size:13.5px; line-height:1.65; color:#78350F;}
+  .disclaimer-box svg{flex-shrink:0; color:#D97706; margin-top:2px;}
+  footer{margin-top:64px; background:var(--blue-950); color:var(--blue-200); padding:44px 24px 26px;}
+  .footer-inner{max-width:1120px; margin:0 auto;}
+  .footer-top{display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; padding-bottom:26px; border-bottom:1px solid rgba(255,255,255,.1);}
+  .footer-brand{display:flex; align-items:center; gap:14px; max-width:360px;}
+  .footer-brand .name{color:var(--white); font-weight:800; font-size:15.5px; margin:0;}
+  .footer-brand p{font-size:12.5px; line-height:1.6; margin:4px 0 0; color:var(--blue-200);}
+  .footer-contact{display:flex; gap:44px; flex-wrap:wrap;}
+  .footer-contact h4{font-size:12px; font-weight:700; color:var(--white); text-transform:uppercase; letter-spacing:.08em; margin:0 0 12px;}
+  .footer-contact a{display:block; font-size:13px; color:var(--blue-200); text-decoration:none; margin:0 0 8px; line-height:1.5;}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:20px; font-size:12px; color:rgba(226,238,251,.55); flex-wrap:wrap; gap:10px;}
+  @media (max-width:880px){nav.top-nav{display:none;}}
+  @media (max-width:720px){
+    .page-hero{padding:36px 16px 22px;}
+    .content-wrap{padding:0 16px;}
+    .section-card{padding:24px 18px; border-radius:20px;}
+    .feature-grid{grid-template-columns:1fr;}
+    .footer-top{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <img src="logo-kpm.png" alt="Logo Klinik Pendidikan MIPA" class="brand-logo">
+        <div class="brand-text">
+          <p class="eyebrow">Klinik Pendidikan MIPA</p>
+          <p class="name">International Kangaroo Science&nbsp;Contest</p>
+        </div>
+      </a>
+      <nav class="top-nav">
+        <a href="/">Beranda</a>
+        <a href="/#cek-hasil">Cek Hasil</a>
+        <a href="/#unduh-sk">Unduh SK</a>
+        <a href="/#top-sekolah">Top Sekolah</a>
+        <a href="/kebijakan-privasi" class="active">Kebijakan Privasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="status-pill"><span class="dot"></span> <span>TRANSPARANSI &amp; PRIVASI DATA</span></div>
+    <h1>Kebijakan Privasi &amp; Tata Kelola Data</h1>
+    <p class="lead">Halaman ini menjelaskan bagaimana website Alat Pencarian Hasil IKSC 2026 mengelola data peserta dan pengunjung, sekaligus memperkenalkan fitur-fitur canggih yang dirancang untuk mempermudah pemeriksaan hasil secara cepat dan akurat.</p>
+    <a href="/" class="back-link">&larr; Kembali ke Pencarian Hasil</a>
+  </section>
+
+  <main class="content-wrap">
+    <section class="section-card">
+      <p class="section-eyebrow">Kemampuan Sistem</p>
+      <h2>Fitur Canggih yang Tersedia di Website Ini</h2>
+      <p class="section-intro">Website ini dibangun bukan sekadar untuk menampilkan teks statis, melainkan dilengkapi fitur pengolahan dan pencarian cepat agar siswa, orang tua, maupun pihak sekolah dapat memeriksa hasil dengan nyaman:</p>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <h3><span class="feature-badge">1</span> Pencarian Hasil Secara Langsung</h3>
+          <p>Periksa hasil peserta secara langsung berdasarkan <strong>Nama Peserta</strong>, <strong>Nama Sekolah</strong>, atau <strong>ID Peserta</strong> dalam hitungan milidetik—tanpa perlu mengunduh dan mencari manual di dalam file PDF puluhan ribu baris.</p>
+        </div>
+        <div class="feature-item">
+          <h3><span class="feature-badge">2</span> Rekap Medalis per Sekolah (.xlsx)</h3>
+          <p>Saat mencari berdasarkan sekolah, tersedia tombol <strong>Unduh Rekap Medalis (.xlsx)</strong> yang otomatis menyusun daftar peraih Gold, Silver, Bronze Medallist, dan Merit (tanpa Participant) berisi Nama Peserta, Kode Peserta, Nama Sekolah, dan Hasil dalam format Excel rapi.</p>
+        </div>
+        <div class="feature-item">
+          <h3><span class="feature-badge">3</span> Tabel Sekolah, Filter &amp; Paginasi</h3>
+          <p>Hasil pencarian sekolah disajikan dalam tabel berurutan per halaman dengan filter kategori medali serta tampilan khusus yang tetap rapi tanpa scroll samping di layar HP Android.</p>
+        </div>
+        <div class="feature-item">
+          <h3><span class="feature-badge">4</span> Akses SK Resmi &amp; Top 10 Sekolah</h3>
+          <p>Menyediakan unduhan langsung dokumen PDF SK Pengumuman Hasil IKSC 2026 (Kelas 5 &amp; 6 Level Benjamin), database rekap medalis lengkap, serta tabel Top 10 Sekolah Terbaik Jenjang SD.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <p class="section-eyebrow">Tata Kelola Data</p>
+      <h2>Bagaimana Website Ini Mengelola Data Anda</h2>
+      <div class="policy-list">
+        <div class="policy-block">
+          <h3>1. Sumber Data Peserta</h3>
+          <p>Seluruh data peserta yang ditampilkan (Nama Peserta, ID Peserta, Kelas, Nama Sekolah, dan Status/Medali) diambil <strong>100% dari SK Pengumuman Hasil resmi</strong> yang diterbitkan oleh panitia pusat (Klinik Pendidikan MIPA / KPM). Website ini tidak mengubah, menambah, atau memanipulasi hasil nilai peserta.</p>
+        </div>
+        <div class="policy-block">
+          <h3>2. Tidak Meminta atau Menyimpan Data Pribadi Pengunjung</h3>
+          <p>Anda tidak perlu membuat akun, login, atau memasukkan nomor HP, email, maupun kata sandi untuk menggunakan alat pencarian. Kata kunci pencarian yang Anda ketik hanya diproses seketika oleh server untuk mencocokkan data hasil, tidak disimpan sebagai profil pengguna.</p>
+        </div>
+        <div class="policy-block">
+          <h3>3. Pembatasan Trafik &amp; Keamanan Server</h3>
+          <p>Untuk melindungi sistem dari penyalahgunaan bot atau permintaan otomatis berlebihan, server menerapkan pembatasan jumlah pencarian sementara (<em>rate limiting</em>) per alamat IP selama jendela waktu 60 detik. Data penghitung sementara ini otomatis terhapus setelah 60 detik.</p>
+        </div>
+        <div class="policy-block">
+          <h3>4. Penyimpanan Browser &amp; Analitik Kunjungan</h3>
+          <p>Website menggunakan <code>sessionStorage</code> pada browser Anda hanya untuk mengingat status tampilan pop-up pengumuman agar tidak muncul berulang kali dalam satu sesi. Website juga menggunakan Vercel Web Analytics untuk memantau jumlah kunjungan secara agregat tanpa mengidentifikasi individu pengunjung.</p>
+        </div>
+        <div class="policy-block">
+          <h3>5. Koreksi Data atau Pertanyaan</h3>
+          <p>Jika Anda menemukan perbedaan penulisan nama, sekolah, atau hasil dibandingkan SK resmi pusat, maupun memiliki pertanyaan terkait pengelolaan data pada laman ini, silakan hubungi kontak resmi panitia di halaman utama.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="disclaimer-box" role="note">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><strong>Catatan Status Website:</strong> Laman ini <strong>bukan situs resmi</strong> panitia pusat, melainkan website alat bantu pencarian hasil. Namun, seluruh data hasil dan informasi—termasuk jadwal IKSC 2026—100% bersumber dari situs dan SK Pengumuman Hasil resmi yang dikeluarkan oleh pusat.</span>
+    </div>
+  </main>
+
+  <footer id="kontak">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="logo-kpm.png" alt="Logo Klinik Pendidikan MIPA" style="height:46px; width:auto; flex-shrink:0;">
+          <div>
+            <p class="name">Alat Pencarian Hasil IKSC 2026</p>
+            <p>Website ini bukan situs resmi penyelenggara, melainkan alat bantu pencarian hasil. Seluruh data yang ditampilkan asli dan sesuai SK Pengumuman Hasil pusat (KPM).</p>
+          </div>
+        </div>
+        <div class="footer-contact">
+          <div>
+            <h4>Tautan</h4>
+            <a href="/">Beranda</a>
+            <a href="/#cek-hasil">Cek Hasil</a>
+            <a href="/#unduh-sk">Unduh SK</a>
+            <a href="/#kontak">Kontak Panitia</a>
+            <a href="/kebijakan-privasi">Kebijakan Privasi</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Alat Pencarian Hasil IKSC 2026 — Data asli sesuai SK Pengumuman Hasil pusat (KPM).</span>
+        <span>Terakhir diperbarui: 6 Desember 2026</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  const headerEl = document.querySelector("header");
+  window.addEventListener("scroll", () => {
+    window.scrollY > 20 ? headerEl.classList.add("is-scrolled") : headerEl.classList.remove("is-scrolled");
+  });
+</script>
+</body>
+</html>
