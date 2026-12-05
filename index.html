@@ -362,9 +362,14 @@
 
   /* ===== School Table & Pagination ===== */
   .school-table-card{position:relative; background:var(--white); border-radius:var(--radius-lg); border:1px solid var(--blue-100); box-shadow:var(--shadow-card); overflow:hidden; margin-bottom:24px;}
-  .school-table-head{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:22px 26px 18px; border-bottom:1px solid var(--blue-100);}
+  .school-table-head{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:22px 26px 18px; border-bottom:1px solid var(--blue-100);}
+  .school-table-head-info{display:flex; flex-direction:column; gap:4px;}
   .school-table-head h3{margin:0; font-size:17px; font-weight:800; color:var(--blue-950);}
   .school-table-head .sub{margin:0; font-size:13px; color:var(--ink-soft); font-weight:500;}
+  .btn-export-xlsx{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 16px; min-height:40px; border:none; border-radius:100px; background:#15803D; color:var(--white); font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 8px 18px -10px rgba(21,128,61,.55); transition:background .15s ease, transform .1s ease; white-space:nowrap;}
+  .btn-export-xlsx:hover:not(:disabled){background:#166534;}
+  .btn-export-xlsx:active:not(:disabled){transform:scale(.98);}
+  .btn-export-xlsx:disabled{opacity:.65; cursor:wait;}
   .school-table-wrap{width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch;}
   table.school-table{width:100%; border-collapse:collapse; min-width:660px; text-align:left; font-size:13.5px;}
   table.school-table thead th{background:var(--blue-50); color:var(--blue-900); font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; padding:13px 16px; border-bottom:1px solid var(--blue-100); white-space:nowrap;}
@@ -537,6 +542,11 @@
   .sk-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-card);}
   .sk-card-top{display:flex; align-items:flex-start; gap:14px;}
   .sk-pdf-badge{width:46px; height:46px; border-radius:13px; flex-shrink:0; background:#FEE2E2; color:#B91C1C; border:1px solid #FECACA; display:flex; align-items:center; justify-content:center; font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:12px; letter-spacing:.04em;}
+  .sk-xlsx-badge{width:46px; height:46px; border-radius:13px; flex-shrink:0; background:#DCFCE7; color:#15803D; border:1px solid #BBF7D0; display:flex; align-items:center; justify-content:center; font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:12px; letter-spacing:.04em;}
+  .sk-card.is-featured{grid-column:1 / -1; flex-direction:row; align-items:center; gap:22px; background:linear-gradient(135deg, #FFFFFF 0%, #F4FBF7 100%); border-color:#BBF7D0;}
+  .sk-card.is-featured .sk-actions{flex-shrink:0;}
+  .sk-btn.excel{background:#15803D; color:var(--white); box-shadow:0 8px 20px -10px rgba(21,128,61,.5);}
+  .sk-btn.excel:hover{background:#166534;}
   .sk-meta-pill{display:inline-flex; align-items:center; background:var(--blue-50); color:var(--blue-800); border:1px solid var(--blue-100); font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:100px; margin-bottom:8px;}
   .sk-card h3{margin:0 0 6px; font-size:16.5px; font-weight:800; color:var(--blue-950); line-height:1.35;}
   .sk-card p{margin:0; font-size:13.5px; color:var(--ink-soft); line-height:1.55;}
@@ -574,6 +584,7 @@
     .sk-section, .top-schools-section{margin-top:46px;}
     .sk-grid{grid-template-columns:1fr; gap:14px;}
     .sk-card{padding:20px 18px; border-radius:20px;}
+    .sk-card.is-featured{flex-direction:column; align-items:stretch; gap:16px;}
     .sk-actions{width:100%;}
     .sk-btn.secondary{padding:11px 16px;}
     .section-head h2{font-size:20px;}
@@ -581,6 +592,7 @@
     .school-table-card, .top-schools-card{border-radius:20px;}
     .school-table-head{padding:18px 16px 14px;}
     .school-table-head h3{font-size:15.5px;}
+    .btn-export-xlsx{width:100%;}
 
     /* Mobile card-row layout untuk Top 10 Sekolah (tanpa scroll horizontal) */
     table.top-schools-table{min-width:0;}
@@ -825,6 +837,22 @@
             Unduh PDF Kelas 6
           </a>
           <a href="IKSC2026_6.pdf" target="_blank" rel="noopener noreferrer" class="sk-btn secondary">Lihat</a>
+        </div>
+      </article>
+      <article class="sk-card is-featured">
+        <div class="sk-card-top">
+          <div class="sk-xlsx-badge" aria-hidden="true">XLSX</div>
+          <div>
+            <span class="sk-meta-pill">Kelas 5 &amp; 6 · Level Benjamin · 35.453 Penerima</span>
+            <h3>Rekap Medalis &amp; Merit IKSC 2026 (Database Excel)</h3>
+            <p>File Excel resmi berisi seluruh peraih <strong>Gold, Silver, Bronze Medallist, dan Merit</strong> (tanpa Participant) lengkap dengan nama peserta, kode peserta, kelas, nama sekolah, serta sheet ringkasan (XLSX · 3,8 MB).</p>
+          </div>
+        </div>
+        <div class="sk-actions">
+          <a href="Rekap_Medalis_IKSC_2026_Benjamin.xlsx" download="Rekap_Medalis_IKSC_2026_Benjamin.xlsx" class="sk-btn excel">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Unduh Rekap Medalis (.xlsx)
+          </a>
         </div>
       </article>
     </div>
@@ -1289,8 +1317,14 @@
 
     return `<div class="school-table-card">
       <div class="school-table-head">
-        <h3>Hasil Sekolah: "${escapeHtml(query)}"</h3>
-        <p class="sub">Menampilkan ${startNum}–${endNum} dari ${totalFound} peserta · Halaman ${page} dari ${totalPages}</p>
+        <div class="school-table-head-info">
+          <h3>Hasil Sekolah: "${escapeHtml(query)}"</h3>
+          <p class="sub">Menampilkan ${startNum}–${endNum} dari ${totalFound} peserta · Halaman ${page} dari ${totalPages}</p>
+        </div>
+        <button type="button" class="btn-export-xlsx" id="exportSchoolXlsxBtn" onclick="exportSchoolMedalisXlsx()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Unduh Rekap Medalis (.xlsx)
+        </button>
       </div>
       <div class="school-table-wrap">
         <table class="school-table">
@@ -1313,6 +1347,47 @@
 
   function goToSchoolPage(page) {
     executeSearch(activeQuery, activeStatus, page);
+  }
+
+  async function exportSchoolMedalisXlsx() {
+    const btn = document.getElementById('exportSchoolXlsxBtn');
+    if (!btn || !activeQuery) return;
+    const originalHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = 'Menyiapkan .xlsx...';
+
+    try {
+      const activeTestKey = getActiveTestKey();
+      const headers = activeTestKey ? { 'X-Test-Key': activeTestKey } : {};
+      const url = `${API_URL}?mode=sekolah&q=${encodeURIComponent(activeQuery)}&status=${encodeURIComponent(activeStatus)}&export=medalis&format=xlsx`;
+      const res = await fetch(url, { headers });
+
+      if (!res.ok) {
+        let message = 'Tidak ada peraih medali atau merit pada hasil pencarian sekolah ini.';
+        try {
+          const errJson = await res.json();
+          if (errJson && errJson.message) message = errJson.message;
+        } catch (_) {}
+        alert(message);
+        return;
+      }
+
+      const blob = await res.blob();
+      const downloadUrl = URL.createObjectURL(blob);
+      const safeName = activeQuery.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40) || 'Sekolah';
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = `Rekap_Medalis_${safeName}_IKSC_2026.xlsx`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+    } catch (err) {
+      alert('Gagal mengunduh file .xlsx. Pastikan koneksi internet stabil lalu coba lagi.');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalHtml;
+    }
   }
 
   // ===== PENCARIAN VIA API =====

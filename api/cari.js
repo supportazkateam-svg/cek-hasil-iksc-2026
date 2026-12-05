@@ -272,6 +272,122 @@ module.exports = async (req, res) => {
       matches = records.filter((item) => item[fieldKey].includes(normalizedQuery) && matchesStatus(item, status));
     }
 
+    const isExportMedalis = mode === 'sekolah' && String(query.export || '').toLowerCase() === 'medalis';
+    if (isExportMedalis) {
+      const getExportRank = (item) => {
+        const upper = String(item.publicData.status || '').toUpperCase();
+        if (upper.includes('GOLD')) return 4;
+        if (upper.includes('SILVER')) return 3;
+        if (upper.includes('BRONZE')) return 2;
+        if (upper.includes('MERIT')) return 1;
+        return 0;
+      };
+      const exportRows = matches
+        .filter((item) => getExportRank(item) > 0)
+        .sort((a, b) => (getExportRank(b) - getExportRank(a)) || a.namaSort.localeCompare(b.namaSort, 'id-ID'));
+
+      if (String(query.format || '').toLowerCase() === 'xlsx') {
+        if (!exportRows.length) {
+          return res.status(404).json({ success: false, message: 'Tidak ada peraih medali atau merit pada pencarian sekolah ini.' });
+        }
+
+        const ExcelJS = require('exceljs');
+        const workbook = new ExcelJS.Workbook();
+        workbook.creator = 'Alat Pencarian Hasil IKSC 2026';
+        workbook.created = new Date();
+
+        const sheet = workbook.addWorksheet('Rekap Medalis', {
+          views: [{ state: 'frozen', ySplit: 1 }]
+        });
+
+        const headers = ['Nama Peserta', 'Kode Peserta', 'Nama Sekolah', 'Hasil'];
+        const headerRow = sheet.addRow(headers);
+        headerRow.height = 26;
+
+        const thinBorder = {
+          top: { style: 'thin', color: { argb: 'FFDCE6F2' } },
+          left: { style: 'thin', color: { argb: 'FFDCE6F2' } },
+          bottom: { style: 'thin', color: { argb: 'FFDCE6F2' } },
+          right: { style: 'thin', color: { argb: 'FFDCE6F2' } }
+        };
+
+        headerRow.eachCell((cell, colNumber) => {
+          cell.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FFFFFFFF' } };
+          cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF083161' } };
+          cell.alignment = { vertical: 'middle', horizontal: colNumber === 2 || colNumber === 4 ? 'center' : 'left' };
+          cell.border = {
+            ...thinBorder,
+            bottom: { style: 'medium', color: { argb: 'FF052240' } }
+          };
+        });
+
+        const maxLens = [24, 16, 32, 18];
+        const limitedRows = exportRows.slice(0, 5000);
+        const statusPalette = {
+          4: { fill: 'FFFEF3C7', font: 'FF92400E' },
+          3: { fill: 'FFF1F5F9', font: 'FF334155' },
+          2: { fill: 'FFFFEDD5', font: 'FF9A3412' },
+          1: { fill: 'FFE0F2FE', font: 'FF075985' }
+        };
+
+        limitedRows.forEach((item, index) => {
+          const p = item.publicData;
+          const nama = String(p.nama || '').trim();
+          const kode = String(p.id_peserta || '').trim();
+          const sekolah = String(p.sekolah || '').trim();
+          const hasil = String(p.status || '').trim();
+
+          maxLens[0] = Math.min(55, Math.max(maxLens[0], nama.length + 3));
+          maxLens[1] = Math.min(24, Math.max(maxLens[1], kode.length + 3));
+          maxLens[2] = Math.min(60, Math.max(maxLens[2], sekolah.length + 3));
+          maxLens[3] = Math.min(24, Math.max(maxLens[3], hasil.length + 4));
+
+          const row = sheet.addRow([nama, kode, sekolah, hasil]);
+          row.height = 21;
+          const zebraArgb = index % 2 === 1 ? 'FFF8FBFF' : 'FFFFFFFF';
+          const badgeStyle = statusPalette[getExportRank(item)] || statusPalette[1];
+
+          row.eachCell((cell, colNumber) => {
+            cell.border = thinBorder;
+            if (colNumber === 4) {
+              cell.font = { name: 'Calibri', size: 10.5, bold: true, color: { argb: badgeStyle.font } };
+              cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: badgeStyle.fill } };
+              cell.alignment = { vertical: 'middle', horizontal: 'center' };
+            } else {
+              cell.font = { name: 'Calibri', size: 10.5, color: { argb: 'FF0E2540' } };
+              cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: zebraArgb } };
+              cell.alignment = { vertical: 'middle', horizontal: colNumber === 2 ? 'center' : 'left' };
+            }
+          });
+        });
+
+        sheet.columns = maxLens.map((width) => ({ width }));
+        sheet.autoFilter = { from: 'A1', to: `D${limitedRows.length + 1}` };
+
+        const buffer = await workbook.xlsx.writeBuffer();
+        const safeName = rawQuery.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40) || 'Sekolah';
+
+        res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        res.setHeader('Content-Disposition', `attachment; filename="Rekap_Medalis_${safeName}_IKSC_2026.xlsx"`);
+        if (active && !testing) {
+          res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+        }
+        return res.status(200).send(Buffer.from(buffer));
+      }
+
+      if (active && !testing) {
+        res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+      }
+
+      return res.status(200).json({
+        success: true,
+        mode,
+        export: 'medalis',
+        total_found: exportRows.length,
+        data: exportRows.slice(0, 2000).map((item) => item.publicData)
+      });
+    }
+
     const requestedLimit = Number.parseInt(query.limit, 10);
     const limit = Math.min(MAX_LIMIT, Math.max(1, Number.isFinite(requestedLimit) ? requestedLimit : DEFAULT_LIMIT));
     const totalFound = matches.length;
