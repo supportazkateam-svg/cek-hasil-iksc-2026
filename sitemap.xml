@@ -3,14 +3,20 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.cekhasiliksc.my.id/</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://www.cekhasiliksc.my.id/banner-iksc.png</image:loc>
+      <image:loc>https://www.cekhasiliksc.my.id/banner-iksc.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.cekhasiliksc.my.id/logo-iksc.png</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.cekhasiliksc.my.id/kebijakan-privasi</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
