@@ -336,6 +336,10 @@
   .btn-primary:active:not(:disabled){transform:scale(.98);}
   .btn-primary:disabled{background:var(--blue-200); box-shadow:none; cursor:not-allowed;}
   .lookup-note{font-size:12.5px; color:var(--ink-faint); display:flex; align-items:center; gap:7px;}
+  .privacy-hint{margin:20px 0 0; padding-top:16px; border-top:1px solid var(--blue-100); font-size:13px; line-height:1.55; color:var(--ink-soft); display:flex; align-items:flex-start; gap:9px;}
+  .privacy-hint svg{flex-shrink:0; color:var(--blue-700); margin-top:2px;}
+  .privacy-hint a{color:var(--blue-800); font-weight:700; text-decoration:underline; text-underline-offset:3px;}
+  .privacy-hint a:hover{color:var(--blue-700);}
 
   /* ===== Result reveal ===== */
   .result-wrap{max-width:1120px; margin:26px auto 0; padding:0 24px;}
@@ -792,6 +796,10 @@
           </button>
         </div>
       </form>
+      <p class="privacy-hint">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9.5 12 1.8 1.8 3.5-3.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Masih ragu terhadap keamanan kami atau pemrosesan data yang Anda masukkan di website ini? Baca selengkapnya di <a href="/kebijakan-privasi">Kebijakan Privasi</a> kami.</span>
+      </p>
     </div>
   </div>
 
