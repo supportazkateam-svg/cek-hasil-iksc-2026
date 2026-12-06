@@ -57,8 +57,12 @@ function toRecords(parsed) {
 
 function readJson(fileName) {
   try {
-    // Keep these paths literal. Vercel's Node File Trace can then include both
+    // Keep these paths literal. Vercel's Node File Trace can then include all
     // JSON files in the serverless bundle instead of treating them as dynamic I/O.
+    if (fileName === 'peserta-kelas1.json') return toRecords(require('../data/peserta-kelas1.json'));
+    if (fileName === 'peserta-kelas2.json') return toRecords(require('../data/peserta-kelas2.json'));
+    if (fileName === 'peserta-kelas3.json') return toRecords(require('../data/peserta-kelas3.json'));
+    if (fileName === 'peserta-kelas4.json') return toRecords(require('../data/peserta-kelas4.json'));
     if (fileName === 'peserta-kelas5.json') return toRecords(require('../data/peserta-kelas5.json'));
     if (fileName === 'peserta-kelas6.json') return toRecords(require('../data/peserta-kelas6.json'));
     throw new Error(`Nama berkas data tidak diizinkan: ${fileName}`);
@@ -108,6 +112,10 @@ function loadPesertaData() {
 
   const root = path.join(__dirname, '..');
   const ikscRecords = [
+    ...readJson('peserta-kelas1.json'),
+    ...readJson('peserta-kelas2.json'),
+    ...readJson('peserta-kelas3.json'),
+    ...readJson('peserta-kelas4.json'),
     ...readJson('peserta-kelas5.json'),
     ...readJson('peserta-kelas6.json')
   ];
