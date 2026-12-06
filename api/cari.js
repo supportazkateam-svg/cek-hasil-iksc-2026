@@ -308,7 +308,7 @@ module.exports = async (req, res) => {
           views: [{ state: 'frozen', ySplit: 1 }]
         });
 
-        const headers = ['Nama Peserta', 'Kode Peserta', 'Nama Sekolah', 'Hasil'];
+        const headers = ['Nama Peserta', 'Kode Peserta', 'Kelas', 'Nama Sekolah', 'Hasil'];
         const headerRow = sheet.addRow(headers);
         headerRow.height = 26;
 
@@ -322,14 +322,14 @@ module.exports = async (req, res) => {
         headerRow.eachCell((cell, colNumber) => {
           cell.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FFFFFFFF' } };
           cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF083161' } };
-          cell.alignment = { vertical: 'middle', horizontal: colNumber === 2 || colNumber === 4 ? 'center' : 'left' };
+          cell.alignment = { vertical: 'middle', horizontal: [2, 3, 5].includes(colNumber) ? 'center' : 'left' };
           cell.border = {
             ...thinBorder,
             bottom: { style: 'medium', color: { argb: 'FF052240' } }
           };
         });
 
-        const maxLens = [24, 16, 32, 18];
+        const maxLens = [24, 16, 10, 32, 18];
         const limitedRows = exportRows.slice(0, 5000);
         const statusPalette = {
           4: { fill: 'FFFEF3C7', font: 'FF92400E' },
@@ -342,35 +342,38 @@ module.exports = async (req, res) => {
           const p = item.publicData;
           const nama = String(p.nama || '').trim();
           const kode = String(p.id_peserta || '').trim();
+          const kelasStr = String(p.kelas || '').trim();
+          const kelasVal = /^\d+$/.test(kelasStr) ? Number.parseInt(kelasStr, 10) : kelasStr;
           const sekolah = String(p.sekolah || '').trim();
           const hasil = String(p.status || '').trim();
 
           maxLens[0] = Math.min(55, Math.max(maxLens[0], nama.length + 3));
           maxLens[1] = Math.min(24, Math.max(maxLens[1], kode.length + 3));
-          maxLens[2] = Math.min(60, Math.max(maxLens[2], sekolah.length + 3));
-          maxLens[3] = Math.min(24, Math.max(maxLens[3], hasil.length + 4));
+          maxLens[2] = Math.min(12, Math.max(maxLens[2], kelasStr.length + 4));
+          maxLens[3] = Math.min(60, Math.max(maxLens[3], sekolah.length + 3));
+          maxLens[4] = Math.min(24, Math.max(maxLens[4], hasil.length + 4));
 
-          const row = sheet.addRow([nama, kode, sekolah, hasil]);
+          const row = sheet.addRow([nama, kode, kelasVal, sekolah, hasil]);
           row.height = 21;
           const zebraArgb = index % 2 === 1 ? 'FFF8FBFF' : 'FFFFFFFF';
           const badgeStyle = statusPalette[getExportRank(item)] || statusPalette[1];
 
           row.eachCell((cell, colNumber) => {
             cell.border = thinBorder;
-            if (colNumber === 4) {
+            if (colNumber === 5) {
               cell.font = { name: 'Calibri', size: 10.5, bold: true, color: { argb: badgeStyle.font } };
               cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: badgeStyle.fill } };
               cell.alignment = { vertical: 'middle', horizontal: 'center' };
             } else {
               cell.font = { name: 'Calibri', size: 10.5, color: { argb: 'FF0E2540' } };
               cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: zebraArgb } };
-              cell.alignment = { vertical: 'middle', horizontal: colNumber === 2 ? 'center' : 'left' };
+              cell.alignment = { vertical: 'middle', horizontal: colNumber === 2 || colNumber === 3 ? 'center' : 'left' };
             }
           });
         });
 
         sheet.columns = maxLens.map((width) => ({ width }));
-        sheet.autoFilter = { from: 'A1', to: `D${limitedRows.length + 1}` };
+        sheet.autoFilter = { from: 'A1', to: `E${limitedRows.length + 1}` };
 
         const buffer = await workbook.xlsx.writeBuffer();
         const safeName = rawQuery.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40) || 'Sekolah';
