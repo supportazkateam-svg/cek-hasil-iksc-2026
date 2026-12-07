@@ -456,6 +456,8 @@
   }
   .modal-btn:hover {background: var(--blue-700);}
   .modal-btn:active {transform: scale(0.97);}
+  .modal-share-btn {display:inline-flex; align-items:center; justify-content:center; gap:7px; margin-top:12px; background:transparent; border:none; color:var(--blue-700); font-size:13.5px; font-weight:700; cursor:pointer; padding:6px 12px; border-radius:100px; transition:background .15s ease;}
+  .modal-share-btn:hover {background:var(--blue-50);}
 
   /* ===== Info section ===== */
   .info-section{max-width:1120px; margin:64px auto 0; padding:0 24px;}
@@ -1023,11 +1025,12 @@
   <div class="modal-overlay" id="announcementModal">
     <div class="modal-box">
       <div class="modal-icon">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
       </div>
-      <h3 class="modal-title">Pengumuman Telah Tiba!</h3>
-      <p class="modal-desc">Sistem telah diperbarui. Kamu sekarang dapat melihat hasil resmi IKSC 2026. Semoga mendapat hasil yang terbaik!</p>
+      <h3 class="modal-title">Terima Kasih Telah Mempercayai Kami!</h3>
+      <p class="modal-desc">Terima kasih untuk seluruh pengunjung yang telah menggunakan dan mempercayakan website ini untuk mengecek hasil IKSC 2026 secara cepat dan instan. Kami akan terus membantu dan memberikan yang terbaik untuk Anda.<br><br>Kalau kalian puas, cukup sebarkan website ini ya—itu sudah sangat berarti bagi kami ☺️</p>
       <button type="button" class="modal-btn" onclick="closeModal()">Cari Hasil Sekarang</button>
+      <button type="button" class="modal-share-btn" onclick="shareWebsite()">Bagikan Website Ini ke WhatsApp</button>
     </div>
   </div>
 
@@ -1092,6 +1095,10 @@
     if (!searchInput.disabled) {
       searchInput.focus();
     }
+  }
+  function shareWebsite() {
+    const text = `Cek hasil IKSC 2026 secara cepat & instan di sini: ${window.location.origin}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   }
 
   // ===== CEK STATUS SAKLAR DARI BACKEND =====
