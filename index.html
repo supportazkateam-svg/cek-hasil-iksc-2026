@@ -276,8 +276,9 @@
   .cert-notice-info svg{flex-shrink:0; color:#059669; margin-top:2px;}
   .cert-notice-title{display:block; font-weight:800; font-size:14px; color:#064E3B; margin-bottom:2px;}
   .cert-notice-desc{display:block; font-size:13.5px; color:#065F46;}
-  .cert-btn-soon{display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:100px; border:1px solid #A7F3D0; background:#FFFFFF; color:#065F46; font-size:12.5px; font-weight:700; cursor:not-allowed; opacity:.85; flex-shrink:0;}
-  .cert-soon-tag{background:#FEF3C7; color:#92400E; font-size:11px; font-weight:800; padding:2px 8px; border-radius:100px; letter-spacing:.02em;}
+  .cert-btn-active{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 18px; min-height:42px; border-radius:100px; border:none; background:#059669; color:#FFFFFF; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 8px 18px -10px rgba(5,150,105,.6); transition:background .15s ease, transform .1s ease; flex-shrink:0;}
+  .cert-btn-active:hover{background:#047857;}
+  .cert-btn-active:active{transform:scale(.98);}
   .disclaimer-wrap{max-width:1120px; margin:28px auto 0; padding:0 24px;}
   .disclaimer-notice{display:flex; align-items:flex-start; gap:12px; background:#FFFBEB; border:1px solid #FDE68A; border-radius:var(--radius-md); padding:16px 20px; font-size:13.5px; line-height:1.6; color:#78350F; box-shadow:var(--shadow-soft);}
   .disclaimer-notice svg{flex-shrink:0; color:#D97706; margin-top:2px;}
@@ -464,6 +465,38 @@
   .modal-share-btn {display:inline-flex; align-items:center; justify-content:center; gap:7px; margin-top:12px; background:transparent; border:none; color:var(--blue-700); font-size:13.5px; font-weight:700; cursor:pointer; padding:6px 12px; border-radius:100px; transition:background .15s ease;}
   .modal-share-btn:hover {background:var(--blue-50);}
 
+  /* Modal E-Sertifikat */
+  .cert-modal-box{background:var(--white); border-radius:var(--radius-lg); padding:28px 26px 24px; max-width:520px; width:100%; box-shadow:0 24px 60px -15px rgba(5,34,64,.45); transform:scale(.94) translateY(10px); transition:transform .3s cubic-bezier(0.16,1,0.3,1); text-align:left;}
+  .modal-overlay.show .cert-modal-box{transform:scale(1) translateY(0);}
+  .cert-modal-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px;}
+  .cert-modal-title-wrap{display:flex; align-items:center; gap:12px;}
+  .cert-modal-icon{width:44px; height:44px; border-radius:13px; background:#ECFDF5; color:#059669; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .cert-modal-head h3{margin:0 0 3px; font-size:18px; font-weight:800; color:var(--blue-950);}
+  .cert-modal-head p{margin:0; font-size:12.5px; color:var(--ink-soft);}
+  .cert-modal-close{width:34px; height:34px; border-radius:50%; border:none; background:var(--blue-50); color:var(--ink-soft); font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .cert-modal-close:hover{background:var(--blue-100); color:var(--blue-900);}
+  .cert-modal-note{margin:0 0 14px; font-size:13.5px; line-height:1.55; color:var(--ink-soft);}
+  .cert-search-row{display:flex; gap:8px; margin-bottom:14px;}
+  .cert-search-row input{flex:1; min-width:0; padding:11px 14px; border:1.5px solid var(--blue-200); border-radius:12px; font:500 14px 'Inter',sans-serif; color:var(--ink); outline:none; transition:border-color .15s ease;}
+  .cert-search-row input:focus{border-color:var(--blue-600);}
+  .cert-search-row button{padding:0 18px; border:none; border-radius:12px; background:var(--blue-800); color:var(--white); font:700 13.5px 'Inter',sans-serif; cursor:pointer; flex-shrink:0; transition:background .15s ease;}
+  .cert-search-row button:hover:not(:disabled){background:var(--blue-700);}
+  .cert-search-row button:disabled{opacity:.65; cursor:wait;}
+  .cert-results{max-height:230px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-bottom:18px;}
+  .cert-empty{padding:14px; border-radius:12px; background:var(--blue-50); color:var(--ink-soft); font-size:13px; text-align:center;}
+  .cert-row{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 13px; border:1px solid var(--blue-100); border-radius:12px; background:#FBFDFF;}
+  .cert-row-info{min-width:0;}
+  .cert-row-name{font-weight:700; font-size:13.5px; color:var(--blue-950); margin:0 0 2px;}
+  .cert-row-meta{font-size:12px; color:var(--ink-soft); margin:0; line-height:1.4;}
+  .cert-row-actions{display:flex; align-items:center; gap:7px; flex-shrink:0;}
+  .cert-id-pill{font-family:monospace; font-size:12px; font-weight:700; background:var(--blue-50); color:var(--blue-900); border:1px solid var(--blue-200); padding:4px 8px; border-radius:8px;}
+  .cert-copy-btn{padding:6px 11px; border:none; border-radius:8px; background:var(--blue-800); color:var(--white); font-size:12px; font-weight:700; cursor:pointer; transition:background .15s ease;}
+  .cert-copy-btn.is-copied{background:#059669;}
+  .cert-modal-footer{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding-top:14px; border-top:1px solid var(--blue-100);}
+  .cert-go-btn{flex:1; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; min-height:44px; border-radius:12px; background:#059669; color:var(--white); font-size:14px; font-weight:700; text-decoration:none; text-align:center; box-shadow:0 8px 18px -10px rgba(5,150,105,.55); transition:background .15s ease;}
+  .cert-go-btn:hover{background:#047857;}
+  .cert-cancel-btn{padding:12px 16px; min-height:44px; border-radius:12px; border:1px solid var(--blue-200); background:var(--white); color:var(--ink-soft); font:700 13.5px 'Inter',sans-serif; cursor:pointer;}
+
   /* ===== Info section ===== */
   .info-section{max-width:1120px; margin:64px auto 0; padding:0 24px;}
   .section-head{margin-bottom:26px;}
@@ -604,7 +637,12 @@
     .school-table-head{padding:18px 16px 14px;}
     .school-table-head h3{font-size:15.5px;}
     .btn-export-xlsx{width:100%;}
-    .cert-btn-soon{width:100%; justify-content:center;}
+    .cert-btn-active{width:100%;}
+    .cert-modal-box{padding:22px 18px 20px; border-radius:20px;}
+    .cert-row{flex-direction:column; align-items:flex-start;}
+    .cert-row-actions{width:100%; justify-content:space-between;}
+    .cert-modal-footer{flex-direction:column;}
+    .cert-go-btn,.cert-cancel-btn{width:100%;}
 
     /* Mobile card-row layout untuk Top 10 Sekolah (tanpa scroll horizontal) */
     table.top-schools-table{min-width:0;}
@@ -755,13 +793,12 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M12 18v-6M9.5 15.5 12 18l2.5-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <div>
             <span class="cert-notice-title">Unduh E-Sertifikat</span>
-            <span class="cert-notice-desc">Silakan untuk mengunduh e-sertifikat pada tombol di bawah ini jika sudah tersedia.</span>
+            <span class="cert-notice-desc">Klik tombol di bawah ini untuk mencari <strong>ID Peserta</strong> Anda terlebih dahulu, lalu lanjut ke halaman pengunduhan e-sertifikat.</span>
           </div>
         </div>
-        <button type="button" class="cert-btn-soon" disabled aria-disabled="true" title="Unduh E-Sertifikat Segera Rilis">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="1.8"/></svg>
+        <button type="button" class="cert-btn-active" onclick="openCertModal()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Unduh E-Sertifikat</span>
-          <span class="cert-soon-tag">Segera Rilis</span>
         </button>
       </div>
 
@@ -1037,6 +1074,39 @@
     </div>
   </footer>
 
+  <!-- Modal Pencarian ID & Unduh E-Sertifikat -->
+  <div class="modal-overlay" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="cert-modal-box">
+      <div class="cert-modal-head">
+        <div class="cert-modal-title-wrap">
+          <div class="cert-modal-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M12 18v-6M9.5 15.5 12 18l2.5-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h3 id="certModalTitle">Unduh E-Sertifikat IKSC 2026</h3>
+            <p>Cari ID Peserta via Nama Peserta sebelum lanjut</p>
+          </div>
+        </div>
+        <button type="button" class="cert-modal-close" onclick="closeCertModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <p class="cert-modal-note">Halaman e-sertifikat memerlukan <strong>ID Peserta</strong>. Cari nama Anda di bawah ini untuk menyalin ID Peserta terlebih dahulu, lalu tekan tombol lanjut.</p>
+      <form class="cert-search-row" id="certLookupForm">
+        <input type="text" id="certNameInput" placeholder="Ketik nama peserta (min. 3 huruf)..." autocomplete="off">
+        <button type="submit" id="certSearchBtn">Cari ID</button>
+      </form>
+      <div class="cert-results" id="certResults">
+        <div class="cert-empty">Masukkan nama peserta untuk melihat ID Peserta Anda.</div>
+      </div>
+      <div class="cert-modal-footer">
+        <a href="https://kpminstitute.read1institute.org/pengumuman-lomba" target="_blank" rel="noopener noreferrer" class="cert-go-btn">
+          <span>Lanjut ke Halaman E-Sertifikat</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button type="button" class="cert-cancel-btn" onclick="closeCertModal()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Pop-up Pengumuman -->
   <div class="modal-overlay" id="announcementModal">
     <div class="modal-box">
@@ -1116,6 +1186,94 @@
     const text = `Cek hasil IKSC 2026 secara cepat & instan di sini: ${window.location.origin}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   }
+
+  const certModal = document.getElementById('certModal');
+  const certLookupForm = document.getElementById('certLookupForm');
+  const certNameInput = document.getElementById('certNameInput');
+  const certSearchBtn = document.getElementById('certSearchBtn');
+  const certResults = document.getElementById('certResults');
+
+  function openCertModal() {
+    certModal.classList.add('show');
+    setTimeout(() => certNameInput.focus(), 120);
+  }
+  function closeCertModal() {
+    certModal.classList.remove('show');
+  }
+  certModal.addEventListener('click', (e) => {
+    if (e.target === certModal) closeCertModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && certModal.classList.contains('show')) closeCertModal();
+  });
+
+  async function copyCertId(idVal, btnEl) {
+    try {
+      await navigator.clipboard.writeText(idVal);
+    } catch (_) {
+      const temp = document.createElement('textarea');
+      temp.value = idVal;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      temp.remove();
+    }
+    btnEl.textContent = '✓ Tersalin';
+    btnEl.classList.add('is-copied');
+    setTimeout(() => {
+      btnEl.textContent = 'Salin ID';
+      btnEl.classList.remove('is-copied');
+    }, 1800);
+  }
+
+  certLookupForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const q = certNameInput.value.trim();
+    const cleanQ = q.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()'"\u200B-\u200D\uFEFF\u2060]/g, '').trim();
+    if (cleanQ.length < 3) {
+      certResults.innerHTML = '<div class="cert-empty">Masukkan minimal 3 huruf nama peserta.</div>';
+      certNameInput.focus();
+      return;
+    }
+
+    certSearchBtn.disabled = true;
+    certSearchBtn.textContent = 'Mencari...';
+    certResults.innerHTML = '<div class="cert-empty">Mencari ID peserta...</div>';
+
+    try {
+      const activeTestKey = getActiveTestKey();
+      const headers = activeTestKey ? { 'X-Test-Key': activeTestKey } : {};
+      const res = await fetch(`${API_URL}?mode=nama&q=${encodeURIComponent(q)}&limit=10`, { headers });
+      const payload = await res.json();
+      if (!payload.success) {
+        certResults.innerHTML = `<div class="cert-empty">${escapeHtml(payload.message || 'Pencarian tidak dapat diproses.')}</div>`;
+        return;
+      }
+      const list = payload.data || [];
+      if (!list.length) {
+        certResults.innerHTML = '<div class="cert-empty">Nama peserta tidak ditemukan. Coba periksa kembali ejaannya.</div>';
+        return;
+      }
+      certResults.innerHTML = list.map((item) => {
+        const safeId = escapeHtml(item.id_peserta || '-');
+        return `<div class="cert-row">
+          <div class="cert-row-info">
+            <p class="cert-row-name">${escapeHtml(item.nama)}</p>
+            <p class="cert-row-meta">Kelas ${escapeHtml(item.kelas || '-')} · ${escapeHtml(item.sekolah || '-')}</p>
+          </div>
+          <div class="cert-row-actions">
+            <span class="cert-id-pill">${safeId}</span>
+            <button type="button" class="cert-copy-btn" onclick="copyCertId('${safeId}', this)">Salin ID</button>
+          </div>
+        </div>`;
+      }).join('');
+    } catch (_) {
+      certResults.innerHTML = '<div class="cert-empty">Koneksi gagal. Pastikan internet stabil lalu coba lagi.</div>';
+    } finally {
+      certSearchBtn.disabled = false;
+      certSearchBtn.textContent = 'Cari ID';
+    }
+  });
 
   // ===== CEK STATUS SAKLAR DARI BACKEND =====
   async function checkServerStatus() {
