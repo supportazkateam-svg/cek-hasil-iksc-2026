@@ -271,8 +271,11 @@
   .locked-banner .locked-desc{margin:0; font-size:13px; line-height:1.55; color:var(--ink-soft);}
   .level-notice{display:flex; align-items:center; gap:12px; background:var(--blue-50); border:1px solid var(--blue-200); border-radius:var(--radius-sm); padding:12px 15px; margin-bottom:12px; font-size:13.5px; line-height:1.5; color:var(--blue-950);}
   .level-notice svg{flex-shrink:0; color:var(--blue-700);}
-  .cert-notice{display:flex; align-items:center; gap:12px; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:var(--radius-sm); padding:12px 15px; margin-bottom:20px; font-size:13.5px; line-height:1.5; color:#065F46;}
-  .cert-notice svg{flex-shrink:0; color:#059669;}
+  .cert-notice{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:var(--radius-sm); padding:12px 15px; margin-bottom:20px; font-size:13.5px; line-height:1.5; color:#065F46;}
+  .cert-notice-info{display:flex; align-items:center; gap:12px; flex:1; min-width:220px;}
+  .cert-notice-info svg{flex-shrink:0; color:#059669;}
+  .cert-btn-soon{display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:100px; border:1px solid #A7F3D0; background:#FFFFFF; color:#065F46; font-size:12.5px; font-weight:700; cursor:not-allowed; opacity:.85; flex-shrink:0;}
+  .cert-soon-tag{background:#FEF3C7; color:#92400E; font-size:11px; font-weight:800; padding:2px 8px; border-radius:100px; letter-spacing:.02em;}
   .disclaimer-wrap{max-width:1120px; margin:28px auto 0; padding:0 24px;}
   .disclaimer-notice{display:flex; align-items:flex-start; gap:12px; background:#FFFBEB; border:1px solid #FDE68A; border-radius:var(--radius-md); padding:16px 20px; font-size:13.5px; line-height:1.6; color:#78350F; box-shadow:var(--shadow-soft);}
   .disclaimer-notice svg{flex-shrink:0; color:#D97706; margin-top:2px;}
@@ -599,6 +602,7 @@
     .school-table-head{padding:18px 16px 14px;}
     .school-table-head h3{font-size:15.5px;}
     .btn-export-xlsx{width:100%;}
+    .cert-btn-soon{width:100%; justify-content:center;}
 
     /* Mobile card-row layout untuk Top 10 Sekolah (tanpa scroll horizontal) */
     table.top-schools-table{min-width:0;}
@@ -745,8 +749,15 @@
       </div>
 
       <div class="cert-notice" role="note">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M12 18v-6M9.5 15.5 12 18l2.5-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span><strong>Unduh E-Sertifikat:</strong> E-Sertifikat peserta IKSC 2026 dapat diunduh mulai hari <strong>Selasa, 8 Desember 2026</strong>.</span>
+        <div class="cert-notice-info">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M12 18v-6M9.5 15.5 12 18l2.5-2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><strong>Unduh E-Sertifikat:</strong> E-Sertifikat peserta IKSC 2026 dapat diunduh mulai hari <strong>Selasa, 8 Desember 2026</strong>.</span>
+        </div>
+        <button type="button" class="cert-btn-soon" disabled aria-disabled="true" title="Unduh E-Sertifikat Segera Rilis">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>Unduh E-Sertifikat</span>
+          <span class="cert-soon-tag">Segera Rilis</span>
+        </button>
       </div>
 
 
