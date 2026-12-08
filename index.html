@@ -558,6 +558,19 @@
   .tl-item.is-today .tl-chip::before{background:#22C55E; box-shadow:0 0 0 3px rgba(34,197,94,.25);}
   .tl-item.is-today .tl-date{color:var(--white);}
 
+  /* Animasi Gembok Miring SUDAH BERAKHIR saat semua tahap selesai */
+  .timeline-ended-overlay{position:absolute; inset:0; z-index:4; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(5,34,64,.52); backdrop-filter:blur(2.5px); -webkit-backdrop-filter:blur(2.5px); opacity:0; transition:opacity .45s ease; pointer-events:none;}
+  .timeline-card.is-all-ended .timeline-ended-overlay{display:flex;}
+  .timeline-card.is-all-ended.is-revealed .timeline-ended-overlay{opacity:1;}
+  .ended-stamp{display:inline-flex; align-items:center; gap:14px; padding:16px 28px; border-radius:18px; border:2.5px solid rgba(254,202,202,.88); background:rgba(127,29,29,.9); color:#FFFFFF; box-shadow:0 20px 44px -12px rgba(0,0,0,.55); transform:rotate(-16deg) scale(1.32); opacity:0; transition:transform .65s cubic-bezier(0.16,1,0.3,1), opacity .4s ease;}
+  .timeline-card.is-all-ended.is-revealed .ended-stamp{transform:rotate(-10deg) scale(1); opacity:1;}
+  .ended-lock-wrap{width:44px; height:44px; border-radius:12px; background:rgba(255,255,255,.14); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .timeline-card.is-all-ended.is-revealed .ended-lock-wrap svg{animation:lockSnap .7s .2s cubic-bezier(0.22,1,0.36,1) both;}
+  .ended-stamp-text{display:flex; flex-direction:column; gap:2px;}
+  .ended-stamp-title{font-family:'Plus Jakarta Sans',sans-serif; font-size:clamp(18px,3vw,24px); font-weight:800; letter-spacing:.12em; line-height:1.15; color:#FFFFFF;}
+  .ended-stamp-sub{font-size:12px; font-weight:600; color:#FECACA; letter-spacing:.03em;}
+  @keyframes lockSnap{0%{transform:scale(.7) rotate(-18deg);}55%{transform:scale(1.16) rotate(8deg);}80%{transform:scale(.96) rotate(-4deg);}100%{transform:scale(1) rotate(0deg);}}
+
   /* ===== Footer ===== */
   footer{
     margin-top:70px; background:var(--blue-950); color:var(--blue-200);
@@ -1030,6 +1043,17 @@
         <h3 class="tl-title">Unduh E-Sertifikat</h3>
         <p class="tl-date"><time datetime="2026-12-08">Selasa, 8 Desember 2026</time></p>
         <span class="tl-chip" data-label>Terjadwal</span>
+      </div>
+      <div class="timeline-ended-overlay" aria-hidden="true">
+        <div class="ended-stamp">
+          <div class="ended-lock-wrap">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="11" width="16" height="10" rx="2.5" stroke="#FFFFFF" stroke-width="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.4" fill="#FECACA"/></svg>
+          </div>
+          <div class="ended-stamp-text">
+            <span class="ended-stamp-title">SUDAH BERAKHIR</span>
+            <span class="ended-stamp-sub">Seluruh rangkaian jadwal IKSC 2026 telah selesai</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1628,8 +1652,11 @@
     const todayWIB = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' }); // YYYY-MM-DD
     const toDays = (iso) => Date.UTC(...iso.split('-').map((v, i) => i === 1 ? Number(v) - 1 : Number(v))) / 86400000;
     const today = toDays(todayWIB);
+    const timelineCard = document.querySelector('.timeline-card');
+    const items = document.querySelectorAll('.tl-item[data-date]');
+    let allDone = items.length > 0;
 
-    document.querySelectorAll('.tl-item[data-date]').forEach(item => {
+    items.forEach(item => {
       const diff = Math.round(toDays(item.dataset.date) - today);
       const chip = item.querySelector('[data-label]');
       item.classList.remove('is-done', 'is-today');
@@ -1639,10 +1666,31 @@
       } else if (diff === 0) {
         item.classList.add('is-today');
         chip.textContent = 'Hari ini';
+        allDone = false;
       } else {
         chip.textContent = diff === 1 ? 'Besok' : `${diff} hari lagi`;
+        allDone = false;
       }
     });
+
+    if (timelineCard) {
+      timelineCard.classList.toggle('is-all-ended', allDone);
+      if (allDone) {
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                timelineCard.classList.add('is-revealed');
+                obs.disconnect();
+              }
+            });
+          }, { threshold: 0.35 });
+          observer.observe(timelineCard);
+        } else {
+          timelineCard.classList.add('is-revealed');
+        }
+      }
+    }
   }
   updateTimeline();
 
