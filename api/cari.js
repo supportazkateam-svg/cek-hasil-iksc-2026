@@ -238,6 +238,7 @@ module.exports = async (req, res) => {
   }
 
   try {
+    const startedAt = Date.now();
     const query = req.query || {};
     const mode = String(query.mode || 'nama').toLowerCase();
     const status = String(query.status || 'semua').toLowerCase();
@@ -383,6 +384,7 @@ module.exports = async (req, res) => {
         if (active && !testing) {
           res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
         }
+        console.log(`[IKSC Export] Pengunjung mengunduh Rekap Medalis (.xlsx) sekolah: "${rawQuery}" | Baris: ${limitedRows.length} (${Date.now() - startedAt}ms)`);
         return res.status(200).send(Buffer.from(buffer));
       }
 
@@ -410,6 +412,14 @@ module.exports = async (req, res) => {
     if (active && !testing) {
       res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
     }
+
+    const elapsedMs = Date.now() - startedAt;
+    const modeLabel = mode === 'sekolah'
+      ? `sekolah: "${rawQuery}" (filter: ${status}, hal: ${page}/${totalPages})`
+      : mode === 'id'
+        ? `ID peserta: "${rawQuery}"`
+        : `nama peserta: "${rawQuery}"`;
+    console.log(`[IKSC Search] Pengunjung sedang mencari ${modeLabel} | Hasil: ${totalFound} (${elapsedMs}ms)`);
 
     return res.status(200).json({
       success: true,
