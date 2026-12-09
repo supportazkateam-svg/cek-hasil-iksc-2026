@@ -227,6 +227,25 @@ function matchesStatus(item, status) {
   return item.tier === status;
 }
 
+function formatWibTime() {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Jakarta',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23'
+  }).formatToParts(new Date());
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  return `${map.year}-${map.month}-${map.day} ${map.hour}:${map.minute}:${map.second} WIB`;
+}
+
+function getSearchSource(query) {
+  return String(query.source || '').toLowerCase() === 'cert_modal' ? 'Modal E-Sertifikat' : 'Menu Cari Hasil';
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store, max-age=0');
@@ -242,6 +261,7 @@ module.exports = async (req, res) => {
     const query = req.query || {};
     const mode = String(query.mode || 'nama').toLowerCase();
     const status = String(query.status || 'semua').toLowerCase();
+    const source = getSearchSource(query);
     const testing = isTesting(req);
     const active = getSwitchStatus();
 
@@ -252,23 +272,28 @@ module.exports = async (req, res) => {
       return res.status(200).json({ success: true, is_active: active, is_test_mode: testing });
     }
     if (!active && !testing) {
+      console.warn(`[IKSC Blocked | ${formatWibTime()}] Akses ditolak (pengumuman masih terkunci) | mode=${mode} | sumber=${source}`);
       return res.status(403).json({ success: false, status: 'locked', message: 'Pengumuman belum dibuka.' });
     }
     if (!testing && !(await isWithinRateLimit(getClientIp(req)))) {
+      console.warn(`[IKSC Rate Limit | ${formatWibTime()}] Pengunjung terkena batas pencarian (429) | mode=${mode} | sumber=${source}`);
       return res.status(429).json({ success: false, status: 'rate_limited', message: 'Terlalu banyak pencarian. Silakan coba lagi satu menit lagi.' });
     }
     if (!VALID_MODES.has(mode) || !VALID_STATUSES.has(status)) {
+      console.warn(`[IKSC Invalid | ${formatWibTime()}] Parameter tidak valid | mode=${mode} | status=${status} | sumber=${source}`);
       return res.status(400).json({ success: false, message: 'Parameter pencarian tidak valid.' });
     }
 
     const rawQuery = String(query.q || '').trim();
     const normalizedQuery = normalizeText(rawQuery);
     if (normalizedQuery.length < 3) {
+      console.warn(`[IKSC Invalid | ${formatWibTime()}] Kata kunci terlalu pendek: "${rawQuery}" | mode=${mode} | sumber=${source}`);
       return res.status(400).json({ success: false, status: 'invalid_query', message: 'Masukkan minimal 3 karakter yang valid.' });
     }
 
     const { records, idIndex } = loadPesertaData();
     if (!records.length) {
+      console.error(`[IKSC Error | ${formatWibTime()}] Data peserta kosong di server.`);
       return res.status(503).json({ success: false, status: 'data_unavailable', message: 'Data hasil belum tersedia di server.' });
     }
 
@@ -297,6 +322,7 @@ module.exports = async (req, res) => {
 
       if (String(query.format || '').toLowerCase() === 'xlsx') {
         if (!exportRows.length) {
+          console.log(`[IKSC Export Empty | ${formatWibTime()}] Pengunjung mencoba unduh Rekap Medalis (.xlsx) sekolah: "${rawQuery}" (filter: ${status}) | Hasil: 0 (${Date.now() - startedAt}ms)`);
           return res.status(404).json({ success: false, message: 'Tidak ada peraih medali atau merit pada pencarian sekolah ini.' });
         }
 
@@ -381,17 +407,11 @@ module.exports = async (req, res) => {
 
         res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
         res.setHeader('Content-Disposition', `attachment; filename="Rekap_Medalis_${safeName}_IKSC_2026.xlsx"`);
-        if (active && !testing) {
-          res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
-        }
-        console.log(`[IKSC Export] Pengunjung mengunduh Rekap Medalis (.xlsx) sekolah: "${rawQuery}" | Baris: ${limitedRows.length} (${Date.now() - startedAt}ms)`);
+        console.log(`[IKSC Export | ${formatWibTime()}] Pengunjung mengunduh Rekap Medalis (.xlsx) sekolah: "${rawQuery}" (filter: ${status}) | Baris: ${limitedRows.length} (${Date.now() - startedAt}ms)`);
         return res.status(200).send(Buffer.from(buffer));
       }
 
-      if (active && !testing) {
-        res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
-      }
-
+      console.log(`[IKSC Export JSON | ${formatWibTime()}] Pengunjung mengambil daftar medalis (JSON) sekolah: "${rawQuery}" (filter: ${status}) | Hasil: ${exportRows.length} (${Date.now() - startedAt}ms)`);
       return res.status(200).json({
         success: true,
         mode,
@@ -409,17 +429,13 @@ module.exports = async (req, res) => {
     const page = Math.min(totalPages, Math.max(1, Number.isFinite(requestedPage) ? requestedPage : 1));
     const offset = (page - 1) * limit;
 
-    if (active && !testing) {
-      res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
-    }
-
     const elapsedMs = Date.now() - startedAt;
     const modeLabel = mode === 'sekolah'
       ? `sekolah: "${rawQuery}" (filter: ${status}, hal: ${page}/${totalPages})`
       : mode === 'id'
         ? `ID peserta: "${rawQuery}"`
         : `nama peserta: "${rawQuery}"`;
-    console.log(`[IKSC Search] Pengunjung sedang mencari ${modeLabel} | Hasil: ${totalFound} (${elapsedMs}ms)`);
+    console.log(`[IKSC Search | ${formatWibTime()}] [${source}] Pengunjung mencari ${modeLabel} | Hasil: ${totalFound} (${elapsedMs}ms)`);
 
     return res.status(200).json({
       success: true,

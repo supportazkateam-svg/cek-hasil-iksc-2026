@@ -1335,7 +1335,7 @@
     try {
       const activeTestKey = getActiveTestKey();
       const headers = activeTestKey ? { 'X-Test-Key': activeTestKey } : {};
-      const res = await fetch(`${API_URL}?mode=nama&q=${encodeURIComponent(q)}&limit=10`, { headers });
+      const res = await fetch(`${API_URL}?mode=nama&q=${encodeURIComponent(q)}&limit=10&source=cert_modal`, { headers });
       const payload = await res.json();
       if (!payload.success) {
         certResults.innerHTML = `<div class="cert-empty">${escapeHtml(payload.message || 'Pencarian tidak dapat diproses.')}</div>`;
