@@ -138,8 +138,8 @@
   .brand-text {display:flex; flex-direction:column; justify-content:center;}
   .brand-text .eyebrow {font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--blue-600); margin:0 0 4px;}
   .brand-text .name {font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:16.5px; color:var(--blue-950); line-height:1.15; margin:0;}
-  nav.top-nav {display:flex; gap:6px;}
-  nav.top-nav a {white-space:nowrap; font-size:14.5px; font-weight:600; color:var(--ink-soft); text-decoration:none; padding:9px 14px; border-radius:100px; transition:background .15s ease, color .15s ease;}
+  nav.top-nav {display:flex; gap:4px;}
+  nav.top-nav a {white-space:nowrap; font-size:13.5px; font-weight:600; color:var(--ink-soft); text-decoration:none; padding:8px 11px; border-radius:100px; transition:background .15s ease, color .15s ease;}
   nav.top-nav a:hover {background:var(--blue-50); color:var(--blue-800);}
   nav.top-nav a.active {background:var(--blue-800); color:var(--white);}
 
@@ -615,6 +615,26 @@
   .sk-btn.secondary{background:var(--blue-50); color:var(--blue-800); border:1px solid var(--blue-200);}
   .sk-btn.secondary:hover{background:var(--blue-100);}
 
+  /* ===== Pemesanan Medali IKSC 2026 ===== */
+  .medal-order-section{max-width:1120px; margin:64px auto 0; padding:0 24px;}
+  .medal-order-card{background:var(--white); border:1px solid var(--blue-100); border-radius:var(--radius-lg); box-shadow:var(--shadow-card); overflow:hidden; position:relative;}
+  .medal-order-card::before{content:""; position:absolute; inset:0 0 auto 0; height:6px; background:linear-gradient(90deg, #F59E0B, var(--blue-800) 55%, var(--blue-500));}
+  .medal-order-top{display:flex; align-items:center; justify-content:space-between; gap:20px; padding:30px 30px 24px; border-bottom:1px solid var(--blue-100); background:linear-gradient(135deg, #FFFFFF 0%, #FFFBEB 100%);}
+  .medal-order-head{display:flex; align-items:flex-start; gap:15px;}
+  .medal-order-badge{width:48px; height:48px; border-radius:14px; flex-shrink:0; background:#FEF3C7; border:1px solid #FDE68A; display:flex; align-items:center; justify-content:center; font-size:24px;}
+  .medal-order-head h3{margin:0 0 6px; font-size:18px; font-weight:800; color:var(--blue-950); line-height:1.3;}
+  .medal-order-head p{margin:0; font-size:13.5px; color:var(--ink-soft); line-height:1.55; max-width:580px;}
+  .medal-order-btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:13px 22px; min-height:46px; border-radius:100px; background:var(--blue-800); color:var(--white); font-size:14px; font-weight:700; text-decoration:none; white-space:nowrap; flex-shrink:0; box-shadow:0 10px 24px -10px rgba(11,79,156,.55); transition:background .15s ease, transform .1s ease;}
+  .medal-order-btn:hover{background:var(--blue-700);}
+  .medal-order-btn:active{transform:scale(.98);}
+  .medal-guide{padding:26px 30px 30px;}
+  .medal-guide-title{margin:0 0 4px; font-size:16.5px; font-weight:800; color:var(--blue-950);}
+  .medal-guide-sub{margin:0 0 18px; font-size:13.5px; color:var(--ink-soft); font-weight:500;}
+  .medal-steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px 18px; counter-reset:medal-step;}
+  .medal-steps li{counter-increment:medal-step; display:flex; align-items:flex-start; gap:12px; padding:13px 15px; border-radius:var(--radius-md); background:var(--blue-50); border:1px solid var(--blue-100); font-size:13.5px; line-height:1.55; color:var(--ink);}
+  .medal-steps li::before{content:counter(medal-step); width:26px; height:26px; border-radius:50%; flex-shrink:0; background:var(--blue-800); color:var(--white); font-family:'Plus Jakarta Sans',sans-serif; font-size:12px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; margin-top:1px;}
+  .medal-order-note{margin:20px 0 0; display:flex; align-items:flex-start; gap:10px; background:#FFFBEB; border:1px solid #FDE68A; border-radius:var(--radius-md); padding:14px 18px; font-size:13.5px; line-height:1.55; color:#78350F;}
+
   /* ===== Top 10 Sekolah Terbaik ===== */
   .top-schools-section{max-width:1120px; margin:64px auto 0; padding:0 24px;}
   .top-schools-card{background:var(--white); border:1px solid var(--blue-100); border-radius:var(--radius-lg); box-shadow:var(--shadow-card); overflow:hidden;}
@@ -637,8 +657,13 @@
   .award-pill.piagam{background:var(--blue-50); color:var(--blue-800); border:1px solid var(--blue-100);}
 
   @media (max-width:720px){
-    .lookup-wrap, .result-wrap, .sk-section, .top-schools-section, .info-section, .timeline-section, .disclaimer-wrap{padding:0 16px;}
-    .sk-section, .top-schools-section{margin-top:46px;}
+    .lookup-wrap, .result-wrap, .sk-section, .medal-order-section, .top-schools-section, .info-section, .timeline-section, .disclaimer-wrap{padding:0 16px;}
+    .sk-section, .medal-order-section, .top-schools-section{margin-top:46px;}
+    .medal-order-card{border-radius:20px;}
+    .medal-order-top{flex-direction:column; align-items:stretch; padding:24px 18px 20px; gap:16px;}
+    .medal-order-btn{width:100%;}
+    .medal-guide{padding:20px 18px 22px;}
+    .medal-steps{grid-template-columns:1fr; gap:10px;}
     .sk-grid{grid-template-columns:1fr; gap:14px;}
     .sk-card{padding:20px 18px; border-radius:20px;}
     .sk-card.is-featured{flex-direction:column; align-items:stretch; gap:16px;}
@@ -736,6 +761,7 @@
         <a href="#beranda" class="active">Beranda</a>
         <a href="#cek-hasil">Cek Hasil</a>
         <a href="#unduh-sk">Unduh SK</a>
+        <a href="#pemesanan-medali">Pemesanan Medali</a>
         <a href="#top-sekolah">Top Sekolah</a>
         <a href="#info">Informasi</a>
         <a href="#jadwal">Jadwal</a>
@@ -897,6 +923,48 @@
           </a>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section class="medal-order-section" id="pemesanan-medali">
+    <div class="section-head">
+      <p class="eyebrow">Cetak Medali &amp; Sertifikat</p>
+      <h2>Pemesanan Medali IKSC 2026</h2>
+    </div>
+    <div class="medal-order-card">
+      <div class="medal-order-top">
+        <div class="medal-order-head">
+          <div class="medal-order-badge" aria-hidden="true">🏅</div>
+          <div>
+            <h3>Pemesanan Cetak Medali &amp; Sertifikat IKSC 2026</h3>
+            <p>Khusus peraih medali IKSC 2026 yang ingin melakukan pemesanan cetak medali dan sertifikat melalui portal resmi KPM Surabaya.</p>
+          </div>
+        </div>
+        <a href="https://app.kpmsurabaya.id/pengumuman/iksc2026" target="_blank" rel="noopener noreferrer" class="medal-order-btn">
+          <span>Pesan Medali Sekarang</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="medal-guide">
+        <h3 class="medal-guide-title">🏅 Cara Pemesanan Cetak Medali &amp; Sertifikat IKSC 2026</h3>
+        <p class="medal-guide-sub">Ikuti langkah-langkah mudah berikut:</p>
+        <ol class="medal-steps">
+          <li><span>KLIK link Pengumuman, klik <strong>LIHAT DETAIL</strong></span></li>
+          <li><span><em>Scroll</em> ke bagian bawah halaman.</span></li>
+          <li><span>Pilih <em>Kota</em>, <em>Sekolah</em>, dan <em>Kelas</em> pada kolom yang tersedia.</span></li>
+          <li><span><em>Scroll kembali ke bawah</em> untuk menemukan nama peraih medali.</span></li>
+          <li><span>Klik tombol <em>"Lihat"</em> di samping nama peserta yang dituju.</span></li>
+          <li><span><em>Scroll kembali ke bawah</em> Klik tombol <em>"Pesan Sekarang"</em>.</span></li>
+          <li><span>Cek kembali <em>raihan (prestasi)</em> yang tercantum, lalu <em>lengkapi nomor WhatsApp dan Email</em> aktif Anda.</span></li>
+          <li><span><em>Scroll kembali ke bawah</em> <em>Periksa nama peraih medali</em>. Jika terdapat kesalahan ejaan, silakan perbaiki (<em>edit</em>) pada kolom yang disediakan.</span></li>
+          <li><span>Pilih <em>metode pembayaran</em> yang diinginkan.</span></li>
+          <li><span><em>Lakukan pembayaran</em> sesuai dengan metode dan nominal yang tertera.</span></li>
+          <li><span>Setelah pembayaran terkonfirmasi, <em>pemesanan Anda berhasil diproses</em>.</span></li>
+        </ol>
+        <div class="medal-order-note" role="note">
+          <span>💡 <em>Catatan:</em> Pastikan penulisan nama dan nomor WhatsApp sudah benar sebelum melakukan pembayaran untuk menghindari kesalahan cetak dan kendala konfirmasi.</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1085,6 +1153,7 @@
             <h4>Tautan</h4>
             <a href="#cek-hasil">Cek Hasil</a>
             <a href="#unduh-sk">Unduh SK</a>
+            <a href="#pemesanan-medali">Pemesanan Medali</a>
             <a href="#jadwal">Jadwal</a>
             <a href="#info">Panduan</a>
             <a href="/kebijakan-privasi">Kebijakan Privasi</a>
