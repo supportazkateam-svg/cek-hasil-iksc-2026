@@ -62,16 +62,35 @@
   .feature-badge{display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:9px; background:var(--blue-800); color:var(--white); font-size:13px; flex-shrink:0;}
   .feature-item p{margin:0; font-size:13.5px; line-height:1.65; color:var(--ink-soft);}
 
-  .policy-list{display:flex; flex-direction:column; gap:22px;}
-  .policy-block{padding-bottom:22px; border-bottom:1px solid var(--blue-100);}
+  .policy-list{display:flex; flex-direction:column; gap:26px;}
+  .policy-block{padding-bottom:26px; border-bottom:1px solid var(--blue-100);}
   .policy-block:last-child{padding-bottom:0; border-bottom:none;}
-  .policy-block h3{margin:0 0 10px; font-size:17px; font-weight:800; color:var(--blue-900);}
+  .policy-block h3{margin:0 0 12px; font-size:17px; font-weight:800; color:var(--blue-900); display:flex; align-items:center; gap:10px;}
+  .policy-num{display:inline-flex; align-items:center; justify-content:center; width:27px; height:27px; border-radius:8px; background:var(--blue-100); color:var(--blue-800); font-size:12.5px; font-weight:800; flex-shrink:0;}
   .policy-block p{margin:0 0 10px; font-size:14px; line-height:1.72; color:var(--ink-soft);}
   .policy-block p:last-child{margin-bottom:0;}
-  .policy-block ul, .policy-block ol{margin:8px 0 10px; padding-left:20px; font-size:14px; line-height:1.72; color:var(--ink-soft);}
-  .policy-block li{margin-bottom:5px;}
   .policy-block a{color:var(--blue-800); font-weight:600; text-decoration:underline; text-underline-offset:3px;}
-  .policy-block code{background:var(--blue-50); color:var(--blue-900); border:1px solid var(--blue-100); padding:1px 6px; border-radius:6px; font-size:12.5px;}
+  .policy-block code{background:var(--blue-50); color:var(--blue-900); border:1px solid var(--blue-100); padding:1px 6px; border-radius:6px; font-size:12.5px; vertical-align:baseline;}
+
+  /* Grid Definisi (a-f) */
+  .def-grid{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin-top:6px;}
+  .def-item{background:var(--blue-50); border:1px solid var(--blue-100); border-radius:var(--radius-md); padding:15px 17px; display:flex; align-items:flex-start; gap:12px;}
+  .alpha-badge{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:7px; background:var(--white); border:1px solid var(--blue-200); color:var(--blue-800); font-family:'Plus Jakarta Sans',sans-serif; font-size:12px; font-weight:800; flex-shrink:0; margin-top:1px;}
+  .def-body{display:flex; flex-direction:column; gap:4px; min-width:0;}
+  .def-term{font-family:'Plus Jakarta Sans',sans-serif; font-size:14px; font-weight:800; color:var(--blue-950);}
+  .def-desc{margin:0; font-size:13.5px; line-height:1.6; color:var(--ink-soft);}
+
+  /* Daftar Poin Huruf (a, b, c) */
+  ol.alpha-list{list-style:none; margin:10px 0 12px; padding:0; display:flex; flex-direction:column; gap:9px; counter-reset:alpha-item;}
+  ol.alpha-list li{counter-increment:alpha-item; display:flex; align-items:flex-start; gap:10px; font-size:14px; line-height:1.65; color:var(--ink-soft);}
+  ol.alpha-list li::before{content:counter(alpha-item, lower-alpha) "."; min-width:20px; font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; color:var(--blue-800); flex-shrink:0;}
+  ol.alpha-list li > span{flex:1; min-width:0;}
+
+  /* Grid Langkah Keamanan (a-d) */
+  .security-grid{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin-top:12px;}
+  .security-item{display:flex; align-items:flex-start; gap:11px; background:var(--blue-50); border:1px solid var(--blue-100); border-radius:var(--radius-md); padding:14px 16px;}
+  .security-text strong{display:block; font-size:13.5px; color:var(--blue-950); margin-bottom:3px;}
+  .security-text span{display:block; font-size:13px; line-height:1.58; color:var(--ink-soft);}
 
   .policy-table-wrap{width:100%; overflow-x:auto; margin:12px 0 10px; border:1px solid var(--blue-100); border-radius:var(--radius-md);}
   table.policy-table{width:100%; border-collapse:collapse; min-width:560px; font-size:13.5px; text-align:left;}
@@ -99,7 +118,7 @@
     .page-hero{padding:36px 16px 20px;}
     .content-wrap{padding:0 16px;}
     .section-card{padding:24px 18px; border-radius:20px;}
-    .feature-grid{grid-template-columns:1fr;}
+    .feature-grid, .def-grid, .security-grid{grid-template-columns:1fr;}
     .footer-top{flex-direction:column;}
   }
 </style>
@@ -167,24 +186,60 @@
       <h2>Kebijakan Privasi &amp; Perlindungan Data</h2>
       <div class="policy-list">
         <div class="policy-block">
-          <h3>1. Definisi</h3>
-          <ul>
-            <li><strong>"Website"</strong> berarti laman <code>www.cekhasiliksc.my.id</code> beserta seluruh halaman turunannya.</li>
-            <li><strong>"Kami"</strong> berarti pengelola Website yang menyediakan alat bantu pencarian hasil IKSC 2026 secara independen.</li>
-            <li><strong>"Anda"</strong> berarti pengunjung Website, baik peserta, orang tua/wali, guru, maupun pihak sekolah.</li>
-            <li><strong>"Data Peserta"</strong> berarti Nama Peserta, ID Peserta, Kelas, Nama Sekolah, dan Status/Medali yang bersumber dari SK Pengumuman Hasil resmi KPM.</li>
-            <li><strong>"Data Pencarian"</strong> berarti teks yang Anda masukkan pada kolom pencarian (nama, sekolah, atau ID peserta).</li>
-            <li><strong>"Layanan Pihak Ketiga"</strong> berarti situs atau layanan eksternal yang ditautkan dari Website namun dikelola di luar kendali Kami.</li>
-          </ul>
+          <h3><span class="policy-num">1</span> Definisi</h3>
+          <div class="def-grid">
+            <div class="def-item">
+              <span class="alpha-badge">a</span>
+              <div class="def-body">
+                <span class="def-term">Website</span>
+                <p class="def-desc">Laman <code>www.cekhasiliksc.my.id</code> beserta seluruh halaman turunannya.</p>
+              </div>
+            </div>
+            <div class="def-item">
+              <span class="alpha-badge">b</span>
+              <div class="def-body">
+                <span class="def-term">Kami</span>
+                <p class="def-desc">Pengelola Website yang menyediakan alat bantu pencarian hasil IKSC 2026 secara independen.</p>
+              </div>
+            </div>
+            <div class="def-item">
+              <span class="alpha-badge">c</span>
+              <div class="def-body">
+                <span class="def-term">Anda</span>
+                <p class="def-desc">Pengunjung Website, baik peserta, orang tua/wali, guru, maupun pihak sekolah.</p>
+              </div>
+            </div>
+            <div class="def-item">
+              <span class="alpha-badge">d</span>
+              <div class="def-body">
+                <span class="def-term">Data Peserta</span>
+                <p class="def-desc">Nama Peserta, ID Peserta, Kelas, Nama Sekolah, dan Status/Medali yang bersumber dari SK Pengumuman Hasil resmi KPM.</p>
+              </div>
+            </div>
+            <div class="def-item">
+              <span class="alpha-badge">e</span>
+              <div class="def-body">
+                <span class="def-term">Data Pencarian</span>
+                <p class="def-desc">Teks yang Anda masukkan pada kolom pencarian (nama peserta, nama sekolah, atau ID peserta).</p>
+              </div>
+            </div>
+            <div class="def-item">
+              <span class="alpha-badge">f</span>
+              <div class="def-body">
+                <span class="def-term">Layanan Pihak Ketiga</span>
+                <p class="def-desc">Situs atau layanan eksternal yang ditautkan dari Website namun dikelola di luar kendali Kami.</p>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="policy-block">
-          <h3>2. Ruang Lingkup, Status Website &amp; Sumber Data</h3>
+          <h3><span class="policy-num">2</span> Ruang Lingkup, Status Website &amp; Sumber Data</h3>
           <p>Website ini adalah <strong>alat bantu pencarian independen</strong> (bukan situs resmi panitia pusat Klinik Pendidikan MIPA / KPM). Seluruh Data Peserta yang ditampilkan mencakup <strong>jenjang SD Kelas 1–6</strong> (level Pre-Ecolier, Ecolier, dan Benjamin) dan diambil <strong>100% dari SK Pengumuman Hasil resmi</strong> yang diterbitkan oleh KPM, tanpa mengubah, menambah, atau memanipulasi hasil nilai peserta dalam bentuk apa pun.</p>
         </div>
 
         <div class="policy-block">
-          <h3>3. Data yang Kami Proses</h3>
+          <h3><span class="policy-num">3</span> Data yang Kami Proses</h3>
           <p>Website ini <strong>tidak meminta</strong> pembuatan akun, login, nomor HP, alamat email, NIK, maupun kata sandi. Data yang diproses sistem terbatas pada:</p>
           <div class="policy-table-wrap">
             <table class="policy-table">
@@ -228,23 +283,53 @@
         </div>
 
         <div class="policy-block">
-          <h3>4. Dasar Hukum Pemrosesan</h3>
-          <p>Mengacu pada Pasal 20 UU PDP, pemrosesan data pada Website ini didasarkan pada <strong>kepentingan sah (<em>legitimate interest</em>)</strong> untuk menyediakan layanan pencarian hasil yang Anda minta secara langsung, menjaga keandalan sistem melalui <em>rate limiting</em> 60 detik, menjaga kenyamanan antarmuka browser, serta mengevaluasi kunjungan secara agregat tanpa profiling, iklan bertarget, maupun penjualan data kepada pihak mana pun.</p>
+          <h3><span class="policy-num">4</span> Dasar Hukum Pemrosesan</h3>
+          <p>Mengacu pada Pasal 20 UU PDP, pemrosesan data pada Website ini didasarkan pada <strong>kepentingan sah (<em>legitimate interest</em>)</strong> untuk:</p>
+          <ol class="alpha-list">
+            <li><span><strong>Menampilkan hasil pencarian</strong> sesuai permintaan langsung yang Anda masukkan.</span></li>
+            <li><span><strong>Menjaga keandalan dan keamanan sistem</strong> melalui pembatasan trafik (<em>rate limiting</em>) 60 detik.</span></li>
+            <li><span><strong>Menjaga kenyamanan antarmuka browser</strong> selama sesi kunjungan berlangsung.</span></li>
+            <li><span><strong>Mengevaluasi statistik kunjungan secara agregat</strong> tanpa profiling, iklan bertarget, maupun penjualan data kepada pihak mana pun.</span></li>
+          </ol>
         </div>
 
         <div class="policy-block">
-          <h3>5. Penggunaan Data &amp; Langkah Keamanan</h3>
+          <h3><span class="policy-num">5</span> Penggunaan Data &amp; Langkah Keamanan</h3>
           <p>Semua Data Pencarian yang Anda masukkan <strong>hanya digunakan untuk mencocokkan hasil dari database Kami</strong> pada saat permintaan diproses, tidak disimpan sebagai profil pengguna, dan tidak digunakan untuk tujuan komersial atau pihak ketiga. Untuk menjaga keandalan layanan, Kami menerapkan:</p>
-          <ul>
-            <li><strong>Koneksi terenkripsi (HTTPS/TLS)</strong> pada seluruh pertukaran data antara browser dan server.</li>
-            <li><strong>Validasi &amp; sanitasi input</strong> untuk mencegah karakter berbahaya maupun injeksi kueri.</li>
-            <li><strong>Escape output (anti-XSS)</strong> pada seluruh tampilan hasil di antarmuka web.</li>
-            <li><strong>Rate limiting 60 detik</strong> per alamat IP serta prinsip <strong>minimalisasi data</strong>.</li>
-          </ul>
+          <div class="security-grid">
+            <div class="security-item">
+              <span class="alpha-badge">a</span>
+              <div class="security-text">
+                <strong>Koneksi Terenkripsi (HTTPS/TLS)</strong>
+                <span>Seluruh pertukaran data antara browser dan server dilindungi enkripsi.</span>
+              </div>
+            </div>
+            <div class="security-item">
+              <span class="alpha-badge">b</span>
+              <div class="security-text">
+                <strong>Validasi &amp; Sanitasi Input</strong>
+                <span>Menyaring karakter berbahaya dan mencegah injeksi kueri.</span>
+              </div>
+            </div>
+            <div class="security-item">
+              <span class="alpha-badge">c</span>
+              <div class="security-text">
+                <strong>Escape Output (Anti-XSS)</strong>
+                <span>Melindungi seluruh tampilan hasil pada antarmuka web.</span>
+              </div>
+            </div>
+            <div class="security-item">
+              <span class="alpha-badge">d</span>
+              <div class="security-text">
+                <strong>Rate Limiting &amp; Minimalisasi Data</strong>
+                <span>Batas 60 permintaan/menit per IP tanpa meminta data pribadi berlebih.</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="policy-block">
-          <h3>6. Layanan Pihak Ketiga</h3>
+          <h3><span class="policy-num">6</span> Layanan Pihak Ketiga</h3>
           <p>Website ini menyediakan tautan menuju layanan eksternal resmi atau pihak ketiga yang memiliki kebijakan privasi masing-masing:</p>
           <div class="policy-table-wrap">
             <table class="policy-table">
@@ -288,18 +373,27 @@
         </div>
 
         <div class="policy-block" id="hak-anda">
-          <h3>7. Hak Anda sebagai Subjek Data</h3>
-          <p>Sesuai Pasal 5–13 UU PDP, Anda memiliki hak atas akses, koreksi, penghapusan, penarikan persetujuan, penolakan pemrosesan otomatis, portabilitas data, serta hak mengajukan keluhan kepada otoritas pengawas pelindungan data pribadi.</p>
+          <h3><span class="policy-num">7</span> Hak Anda sebagai Subjek Data</h3>
+          <p>Sesuai Pasal 5–13 UU PDP, Anda memiliki hak sebagai subjek data atas:</p>
+          <ol class="alpha-list">
+            <li><span><strong>Hak Akses</strong> untuk mengetahui pemrosesan data dan memperoleh informasi terkait.</span></li>
+            <li><span><strong>Hak Koreksi</strong> untuk melengkapi atau memperbaiki kesalahan data yang tidak akurat.</span></li>
+            <li><span><strong>Hak Penghapusan</strong> dan mengakhiri pemrosesan sesuai ketentuan peraturan yang berlaku.</span></li>
+            <li><span><strong>Hak Menarik Persetujuan</strong> apabila pemrosesan didasarkan pada persetujuan.</span></li>
+            <li><span><strong>Hak Menolak Pemrosesan Otomatis</strong> atau pemrofilan yang menimbulkan akibat hukum.</span></li>
+            <li><span><strong>Hak Portabilitas Data</strong> dalam format yang lazim digunakan atau dapat dibaca mesin.</span></li>
+            <li><span><strong>Hak Mengajukan Keluhan</strong> kepada lembaga otoritas pengawas pelindungan data pribadi.</span></li>
+          </ol>
           <p>Karena Website ini <strong>tidak menyimpan Data Pencarian secara permanen</strong>, data pencarian Anda sudah tidak tersedia setelah hasil ditampilkan. Adapun untuk <strong>koreksi Data Peserta</strong> (seperti ejaan nama, sekolah, atau capaian medali yang bersumber dari SK resmi), permohonan perbaikan diproses melalui panitia pusat KPM.</p>
         </div>
 
         <div class="policy-block">
-          <h3>8. Perlindungan Data Anak</h3>
+          <h3><span class="policy-num">8</span> Perlindungan Data Anak</h3>
           <p>Sebagian besar Data Peserta berasal dari siswa sekolah dasar. Kami tidak mengumpulkan data tambahan apa pun dari anak, tidak menampilkan informasi pribadi sensitif di luar daftar pengumuman SK resmi, dan tidak menggunakan data untuk iklan maupun tujuan komersial. Orang tua atau wali yang memerlukan peninjauan atau koreksi penulisan data dapat menghubungi kontak resmi panitia KPM.</p>
         </div>
 
         <div class="policy-block">
-          <h3>9. Perubahan Kebijakan, Hukum yang Berlaku &amp; Kontak</h3>
+          <h3><span class="policy-num">9</span> Perubahan Kebijakan, Hukum yang Berlaku &amp; Kontak</h3>
           <p>Kebijakan ini tunduk pada <strong>hukum Republik Indonesia</strong> (khususnya UU No. 27 Tahun 2022) dan dapat diperbarui sewaktu-waktu dengan pembaruan tanggal efektif di bagian atas halaman.</p>
           <p>Untuk pertanyaan terkait data peserta, koreksi ejaan SK, atau konfirmasi resmi penyelenggara, silakan hubungi kontak resmi panitia KPM melalui email <a href="mailto:humasread1kpm@gmail.com">humasread1kpm@gmail.com</a> atau telepon/WhatsApp <a href="tel:+6281221992354">0812-2199-2354</a>.</p>
         </div>
