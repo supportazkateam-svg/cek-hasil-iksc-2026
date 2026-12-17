@@ -1200,14 +1200,14 @@
   </div>
 
   <!-- Modal Pop-up Pengumuman -->
-  <div class="modal-overlay" id="announcementModal">
+  <div class="modal-overlay" id="announcementModal" role="dialog" aria-modal="true" aria-labelledby="announcementModalTitle">
     <div class="modal-box">
-      <div class="modal-icon">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <div class="modal-icon" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <h3 class="modal-title">Terima Kasih Telah Mempercayai Kami!</h3>
-      <p class="modal-desc">Terima kasih untuk seluruh pengunjung yang telah menggunakan dan mempercayakan website ini untuk mengecek hasil IKSC 2026 secara cepat dan instan. Kami akan terus membantu dan memberikan yang terbaik untuk Anda.<br><br><strong style="color:#059669;">Info Terbaru:</strong> <strong>E-Sertifikat IKSC 2026 sudah bisa diunduh sekarang!</strong> Silakan tekan tombol <em>Unduh E-Sertifikat</em> di halaman utama untuk mencari ID Peserta Anda.<br><br>Kalau kalian puas, cukup sebarkan website ini ya—itu sudah sangat berarti bagi kami ☺️</p>
-      <button type="button" class="modal-btn" onclick="closeModal()">Cari Hasil &amp; Unduh Sertifikat</button>
+      <h3 class="modal-title" id="announcementModalTitle">Pemberitahuan: Website Tetap Dibuka</h3>
+      <p class="modal-desc">Sebagai informasi, website alat pencari hasil <strong>IKSC 2026</strong> ini <strong>tidak akan ditutup</strong> dan tetap dapat Anda akses kapan saja hingga musim lomba KPM berikutnya (seperti <strong>IKMC</strong> dan <strong>KMNR</strong>).<br><br>Anda tetap bebas mengecek hasil peserta, mencari ID untuk e-sertifikat, maupun mengunduh rekap medalis. Terima kasih atas kepercayaannya—jangan ragu untuk membagikan laman ini jika dirasa bermanfaat.</p>
+      <button type="button" class="modal-btn" onclick="closeModal()">Mengerti, Lanjutkan</button>
       <button type="button" class="modal-share-btn" onclick="shareWebsite()">Bagikan Website Ini ke WhatsApp</button>
     </div>
   </div>
