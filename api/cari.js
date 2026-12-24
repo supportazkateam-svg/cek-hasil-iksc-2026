@@ -10,6 +10,7 @@ const LOCAL_RL_MAX_ENTRIES = 5000;
 const VALID_MODES = new Set(['nama', 'sekolah', 'id']);
 const VALID_STATUSES = new Set(['semua', 'medali', 'gold', 'silver', 'bronze', 'participant']);
 const TIER_RANK = { gold: 4, silver: 3, bronze: 2, participant: 1 };
+const DEFAULT_CLOSE_AT_ISO = '2026-12-31T23:59:59+07:00';
 
 let cachedData = null;
 let cachedIdIndex = null;
@@ -35,6 +36,19 @@ function getSwitchStatus() {
   } catch (_) {
     return false;
   }
+}
+
+function getCloseAtIso() {
+  const envClose = String(process.env.SEARCH_CLOSE_AT || '').trim();
+  if (envClose && Number.isFinite(Date.parse(envClose))) {
+    return envClose;
+  }
+  return DEFAULT_CLOSE_AT_ISO;
+}
+
+function isSearchClosed() {
+  const closeAtMs = Date.parse(getCloseAtIso());
+  return Number.isFinite(closeAtMs) && Date.now() > closeAtMs;
 }
 
 function secureEqual(input, secret) {
@@ -264,12 +278,29 @@ module.exports = async (req, res) => {
     const source = getSearchSource(query);
     const testing = isTesting(req);
     const active = getSwitchStatus();
+    const closed = isSearchClosed();
+    const closeAtIso = getCloseAtIso();
+    const effectiveActive = active && !closed;
 
     if (query.check_status === 'true') {
-      if (active || testing) {
+      if (effectiveActive || testing) {
         loadPesertaData();
       }
-      return res.status(200).json({ success: true, is_active: active, is_test_mode: testing });
+      return res.status(200).json({
+        success: true,
+        is_active: effectiveActive,
+        is_closed: closed,
+        close_at: closeAtIso,
+        is_test_mode: testing
+      });
+    }
+    if (closed && !testing) {
+      console.warn(`[IKSC Closed | ${formatWibTime()}] Akses ditolak (layanan pencarian sudah ditutup) | mode=${mode} | sumber=${source}`);
+      return res.status(403).json({
+        success: false,
+        status: 'closed',
+        message: 'Layanan pencarian hasil IKSC 2026 telah resmi ditutup per 31 Desember 2026 pukul 23.59 WIB.'
+      });
     }
     if (!active && !testing) {
       console.warn(`[IKSC Blocked | ${formatWibTime()}] Akses ditolak (pengumuman masih terkunci) | mode=${mode} | sumber=${source}`);

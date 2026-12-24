@@ -220,6 +220,8 @@
   
   .status-pill.is-active-state {background: #DFF3E3; color: #1B7A3D;}
   .status-pill.is-active-state .dot {background: #22C55E; box-shadow:0 0 0 3px rgba(34,197,94,.18);}
+  .status-pill.is-closed-state {background: #FEE2E2; color: #991B1B;}
+  .status-pill.is-closed-state .dot {background: #DC2626; box-shadow:0 0 0 3px rgba(220,38,38,.18);}
 
   .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center;}
   .hero h1{font-size:clamp(30px,4vw,44px); font-weight:800; line-height:1.2; color:var(--blue-950); margin:0 0 16px; max-width:460px;}
@@ -279,6 +281,14 @@
   .cert-btn-active{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 18px; min-height:42px; border-radius:100px; border:none; background:#059669; color:#FFFFFF; font-size:13px; font-weight:700; cursor:pointer; box-shadow:0 8px 18px -10px rgba(5,150,105,.6); transition:background .15s ease, transform .1s ease; flex-shrink:0;}
   .cert-btn-active:hover{background:#047857;}
   .cert-btn-active:active{transform:scale(.98);}
+  .closing-notice{display:none; flex-direction:column; align-items:flex-start; gap:10px; background:#FFFBEB; border:1px solid #FCD34D; border-radius:var(--radius-sm); padding:14px 16px; margin-bottom:20px; font-size:13.5px; line-height:1.55; color:#78350F;}
+  .closing-notice.is-visible{display:flex;}
+  .closing-notice-info{display:flex; align-items:flex-start; gap:11px;}
+  .closing-notice-info svg{flex-shrink:0; color:#D97706; margin-top:2px;}
+  .closing-notice-title{display:block; font-weight:800; font-size:14px; color:#92400E; margin-bottom:2px;}
+  .closing-notice-desc{display:block; font-size:13.5px; color:#78350F;}
+  .closing-countdown{display:inline-flex; align-items:center; gap:7px; padding:6px 12px; border-radius:100px; background:#FEF3C7; border:1px solid #F59E0B; color:#92400E; font-size:12.5px; font-weight:800; font-variant-numeric:tabular-nums;}
+  .modal-icon.is-warning{background:#FEF3C7; color:#D97706;}
   .disclaimer-wrap{max-width:1120px; margin:28px auto 0; padding:0 24px;}
   .disclaimer-notice{display:flex; align-items:flex-start; gap:12px; background:#FFFBEB; border:1px solid #FDE68A; border-radius:var(--radius-md); padding:16px 20px; font-size:13.5px; line-height:1.6; color:#78350F; box-shadow:var(--shadow-soft);}
   .disclaimer-notice svg{flex-shrink:0; color:#D97706; margin-top:2px;}
@@ -841,13 +851,24 @@
       </div>
 
 
+      <div class="closing-notice" id="closingNotice" role="status" aria-live="polite">
+        <div class="closing-notice-info">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <span class="closing-notice-title">Pemberitahuan: Layanan Pencarian Segera Ditutup</span>
+            <span class="closing-notice-desc">Karena jumlah pengunjung semakin menurun, layanan pencarian hasil IKSC 2026 akan ditutup paling lambat <strong>31 Desember 2026 pukul 23.59 WIB</strong> (menjelang Tahun Baru 2027). Segera cek hasil, salin ID e-sertifikat, atau unduh rekap medalis sebelum batas waktu tersebut.</span>
+          </div>
+        </div>
+        <span class="closing-countdown" id="closingCountdown">Menghitung sisa waktu...</span>
+      </div>
+
       <div class="locked-banner" id="lockedBanner">
         <div class="icon-box">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="#0B4F9C" stroke-width="1.8"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="#0B4F9C" stroke-width="1.8" stroke-linecap="round"/></svg>
         </div>
         <div>
-          <p class="locked-title">Pencarian belum dapat digunakan</p>
-          <p class="locked-desc"><strong>HASIL IKSC 2026 DIUMUMKAN PADA JUMAT, 4 DESEMBER 2026.</strong> Fitur pencarian akan dibuka setelah hasil resmi dirilis oleh panitia. Pantau terus laman ini.</p>
+          <p class="locked-title" id="lockedTitle">Pencarian belum dapat digunakan</p>
+          <p class="locked-desc" id="lockedDesc"><strong>HASIL IKSC 2026 DIUMUMKAN PADA JUMAT, 4 DESEMBER 2026.</strong> Fitur pencarian akan dibuka setelah hasil resmi dirilis oleh panitia. Pantau terus laman ini.</p>
         </div>
       </div>
 
@@ -1202,13 +1223,13 @@
   <!-- Modal Pop-up Pengumuman -->
   <div class="modal-overlay" id="announcementModal" role="dialog" aria-modal="true" aria-labelledby="announcementModalTitle">
     <div class="modal-box">
-      <div class="modal-icon" aria-hidden="true">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 0 1-3.46 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="modal-icon is-warning" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <h3 class="modal-title" id="announcementModalTitle">Pemberitahuan: Website Tetap Dibuka</h3>
-      <p class="modal-desc">Sebagai informasi, website alat pencari hasil <strong>IKSC 2026</strong> ini <strong>tidak akan ditutup</strong> dan tetap dapat Anda akses kapan saja hingga musim lomba KPM berikutnya (seperti <strong>IKMC</strong> dan <strong>KMNR</strong>).<br><br>Anda tetap bebas mengecek hasil peserta, mencari ID untuk e-sertifikat, maupun mengunduh rekap medalis. Terima kasih atas kepercayaannya—jangan ragu untuk membagikan laman ini jika dirasa bermanfaat.</p>
+      <h3 class="modal-title" id="announcementModalTitle">Pemberitahuan: Pencarian Segera Ditutup</h3>
+      <p class="modal-desc">Karena semakin sedikit pengunjung yang datang ke website Cek Hasil <strong>IKSC 2026</strong>, layanan pencarian hasil peserta dan pencarian ID pada laman ini <strong>akan segera ditutup paling lambat 31 Desember 2026 pukul 23.59 WIB</strong> (mulai Tahun Baru 2027).<br><br>Silakan segera cek hasil peserta, salin ID untuk e-sertifikat, atau unduh rekap medalis sebelum batas waktu tersebut. Setelah ditutup, dokumen <strong>SK Pengumuman Resmi</strong> tetap dapat diakses melalui tautan Google Drive di halaman ini.</p>
       <button type="button" class="modal-btn" onclick="closeModal()">Mengerti, Lanjutkan</button>
-      <button type="button" class="modal-share-btn" onclick="shareWebsite()">Bagikan Website Ini ke WhatsApp</button>
+      <button type="button" class="modal-share-btn" onclick="shareWebsite()">Bagikan Info Ini ke WhatsApp</button>
     </div>
   </div>
 
@@ -1235,10 +1256,16 @@
   const statusFilterContainer = document.getElementById('statusFilterContainer');
   
   const lockedBanner = document.getElementById('lockedBanner');
+  const lockedTitle = document.getElementById('lockedTitle');
+  const lockedDesc = document.getElementById('lockedDesc');
+  const closingNotice = document.getElementById('closingNotice');
+  const closingCountdown = document.getElementById('closingCountdown');
   const statusTag = document.getElementById('statusTag');
   const heroStatusPill = document.getElementById('heroStatusPill');
   const heroStatusText = document.getElementById('heroStatusText');
   const modalOverlay = document.getElementById('announcementModal');
+  const DEFAULT_CLOSE_AT = '2026-12-31T23:59:59+07:00';
+  let closingTimerId = null;
 
   const MODE_COPY = {
     nama: { label: 'Nama Peserta', placeholder: 'Contoh: Ahmad Fauzan', hint: 'Minimal 3 karakter' },
@@ -1367,6 +1394,73 @@
     }
   });
 
+  function applyClosedState() {
+    if (closingTimerId) {
+      clearInterval(closingTimerId);
+      closingTimerId = null;
+    }
+    form.classList.add('is-locked');
+    modeSwitch.classList.add('is-locked');
+    [modeNamaBtn, modeSekolahBtn, modeIdBtn, searchInput, statusFilter, submitBtn].forEach(el => el.disabled = true);
+    if (closingNotice) closingNotice.classList.remove('is-visible');
+    lockedBanner.style.display = 'flex';
+    if (lockedTitle) lockedTitle.textContent = 'Layanan pencarian hasil telah ditutup';
+    if (lockedDesc) {
+      lockedDesc.innerHTML = 'Layanan pencarian hasil <strong>IKSC 2026</strong> telah resmi ditutup per <strong>31 Desember 2026 pukul 23.59 WIB</strong>. Terima kasih atas kunjungan Anda. Dokumen <strong>SK Pengumuman Resmi</strong> tetap dapat diunduh melalui bagian <a href="#unduh-sk" style="color:var(--blue-800);font-weight:700;">Unduh SK</a> di bawah.';
+    }
+
+    statusTag.textContent = 'Ditutup';
+    statusTag.style.background = '#FEE2E2';
+    statusTag.style.color = '#991B1B';
+    submitBtn.innerHTML = 'Pencarian Ditutup';
+
+    heroStatusPill.classList.remove('is-active-state');
+    heroStatusPill.classList.add('is-closed-state');
+    heroStatusText.textContent = 'Layanan pencarian hasil IKSC 2026 telah ditutup';
+
+    if (certNameInput) certNameInput.disabled = true;
+    if (certSearchBtn) certSearchBtn.disabled = true;
+    if (certResults) {
+      certResults.innerHTML = '<div class="cert-empty">Pencarian ID peserta telah ditutup per 31 Desember 2026 pukul 23.59 WIB. Anda tetap dapat mengecek ID pada dokumen SK Resmi lalu melanjutkan ke halaman e-sertifikat di bawah.</div>';
+    }
+  }
+
+  function startClosingCountdown(closeAtIso, isTestMode) {
+    const closeAtMs = Date.parse(closeAtIso || DEFAULT_CLOSE_AT);
+    if (!Number.isFinite(closeAtMs) || !closingNotice || !closingCountdown) return;
+
+    const updateCountdown = () => {
+      const remainingMs = closeAtMs - Date.now();
+      if (remainingMs <= 0) {
+        if (!isTestMode) {
+          applyClosedState();
+        } else {
+          closingNotice.classList.add('is-visible');
+          closingCountdown.textContent = 'Batas penutupan telah lewat (Mode Tes Aktif)';
+        }
+        return;
+      }
+
+      const totalSec = Math.floor(remainingMs / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const minutes = Math.floor((totalSec % 3600) / 60);
+      const seconds = totalSec % 60;
+
+      const parts = [];
+      if (days > 0) parts.push(`${days} hari`);
+      parts.push(`${String(hours).padStart(2, '0')} jam`);
+      parts.push(`${String(minutes).padStart(2, '0')} menit`);
+      parts.push(`${String(seconds).padStart(2, '0')} detik`);
+      closingNotice.classList.add('is-visible');
+      closingCountdown.textContent = `Sisa waktu: ${parts.join(' ')}`;
+    };
+
+    updateCountdown();
+    if (closingTimerId) clearInterval(closingTimerId);
+    closingTimerId = setInterval(updateCountdown, 1000);
+  }
+
   // ===== CEK STATUS SAKLAR DARI BACKEND =====
   async function checkServerStatus() {
     try {
@@ -1376,7 +1470,13 @@
       if (!res.ok && res.status !== 403) throw new Error('Backend tidak merespons');
       
       const data = await res.json();
+      const closeAtIso = data.close_at || DEFAULT_CLOSE_AT;
       
+      if (data.is_closed && !data.is_test_mode) {
+        applyClosedState();
+        return;
+      }
+
       if (data.is_active || data.is_test_mode) {
         // UNLOCK UI
         form.classList.remove('is-locked');
@@ -1384,17 +1484,20 @@
         [modeNamaBtn, modeSekolahBtn, modeIdBtn, searchInput, statusFilter, submitBtn].forEach(el => el.disabled = false);
         lockedBanner.style.display = 'none';
         
-        statusTag.textContent = data.is_test_mode ? 'Mode Tes Aktif' : 'Telah Dibuka';
-        statusTag.style.background = '#DFF3E3'; 
-        statusTag.style.color = '#1B7A3D';
+        statusTag.textContent = data.is_test_mode ? 'Mode Tes Aktif' : 'Segera Ditutup';
+        statusTag.style.background = data.is_test_mode ? '#DFF3E3' : '#FEF3C7'; 
+        statusTag.style.color = data.is_test_mode ? '#1B7A3D' : '#92400E';
         submitBtn.innerHTML = `Cari Hasil Sekarang <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="margin-left:6px;"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
         
+        heroStatusPill.classList.remove('is-closed-state');
         heroStatusPill.classList.add('is-active-state');
         heroStatusText.textContent = data.is_test_mode 
           ? 'Sistem dalam mode pengujian panitia' 
-          : 'Data pengumuman resmi telah rilis dan tersedia';
+          : 'Pencarian dibuka hingga 31 Desember 2026 pukul 23.59 WIB';
 
-        if (!sessionStorage.getItem('pengumumanModalSeen')) {
+        startClosingCountdown(closeAtIso, Boolean(data.is_test_mode));
+
+        if (!sessionStorage.getItem('pengumumanTutupModalSeen')) {
           const modalTitle = document.querySelector('.modal-title');
           const modalDesc = document.querySelector('.modal-desc');
           if (data.is_test_mode && modalTitle && modalDesc) {
@@ -1402,7 +1505,7 @@
             modalDesc.textContent = 'Fitur pencarian hasil IKSC 2026 dibuka khusus untuk pengujian panitia.';
           }
           setTimeout(showModal, 300);
-          sessionStorage.setItem('pengumumanModalSeen', 'true');
+          sessionStorage.setItem('pengumumanTutupModalSeen', 'true');
         }
 
       } else {
@@ -1413,6 +1516,7 @@
       form.classList.add('is-locked');
       modeSwitch.classList.add('is-locked');
       [modeNamaBtn, modeSekolahBtn, modeIdBtn, searchInput, statusFilter, submitBtn].forEach(el => el.disabled = true);
+      if (closingNotice) closingNotice.classList.remove('is-visible');
       lockedBanner.style.display = 'flex';
       
       statusTag.textContent = 'Terkunci';
@@ -1420,7 +1524,7 @@
       statusTag.style.color = 'var(--blue-800)';
       submitBtn.innerHTML = 'Menunggu Server';
       
-      heroStatusPill.classList.remove('is-active-state');
+      heroStatusPill.classList.remove('is-active-state', 'is-closed-state');
       heroStatusText.textContent = 'Menunggu rilis data resmi dari panitia';
     }
   }
